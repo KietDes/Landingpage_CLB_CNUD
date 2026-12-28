@@ -14,6 +14,7 @@ Không cần sửa mã. Mở Google Sheet "Quản lý trang CLB - T&A Lab" và s
 - **Đổi giải thưởng ở đầu trang**: tab Cấu hình, ô "Thành tích", mỗi dòng một giải.
 - **Thêm nơi đã quay**: tab Địa điểm, điền tên và tọa độ chép từ Google Maps.
 - **Đổi gợi ý trong form đăng ký**: tab Gợi ý, mỗi dòng một gợi ý, kèm tên nhóm.
+- **Đổi các mục đích đăng ký**: tab Cấu hình, dòng "Các mục đích để chọn", mỗi dòng một mục đích.
 - **Thêm ảnh vào bộ sưu tập**: tab Hình ảnh, cột Album quyết định ảnh nằm ở nút nào.
 - **Ẩn một dòng**: đổi cột Hiển thị thành Ẩn. Dòng ẩn không hiện trên trang nhưng vẫn nằm trong dữ liệu công khai, nên đừng ghi thông tin riêng.
 
