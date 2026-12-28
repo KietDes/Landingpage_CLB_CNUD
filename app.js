@@ -94,16 +94,16 @@ const blank = () => el('span', { class: 'blank' }, el('i', { class: 'mk head' })
 const playTag = t => el('span', { class: 'play' }, icon('play'), t || 'Xem video');
 
 /* ---------- khung xem ảnh ---------- */
-const lb = $('#lb'); let L = [], at = 0, resume = false;
+const lb = $('#lb'); let L = [], at = 0;
 function show(i) {
   at = (i + L.length) % L.length; const it = L[at], st = $('#lb-stage'); st.replaceChildren();
-  if (it.frame) { st.append(el('iframe', { src: it.frame[0], class: it.frame[1] || null, title: it.cap || 'Video', allow: 'autoplay; encrypted-media; picture-in-picture; fullscreen; web-share', allowfullscreen: true })); if (!audio.paused) { resume = true; audio.pause(); } }
+  if (it.frame) { st.append(el('iframe', { src: it.frame[0], class: it.frame[1] || null, title: it.cap || 'Video', allow: 'autoplay; encrypted-media; picture-in-picture; fullscreen; web-share', allowfullscreen: true })); quiet = true; audio.pause(); }
   else st.append(el('img', { src: it.src, alt: it.cap || '' }));
   $('#lb-cap').textContent = it.cap || ''; const a = $('#lb-link'); a.hidden = !it.link; if (it.link) a.href = it.link;
   $('#lb-p').hidden = $('#lb-n').hidden = L.length < 2;
 }
 function openLb(list, i = 0) { L = list; if (!L.length) return; if (!lb.open) lb.showModal(); show(i); }
-lb.addEventListener('close', () => { $('#lb-stage').replaceChildren(); if (resume) { resume = false; play(); } });
+lb.addEventListener('close', () => { $('#lb-stage').replaceChildren(); quiet = false; play(); });
 lb.addEventListener('click', e => { if (e.target === lb || e.target.id === 'lb-stage') lb.close(); });
 $('#lb-x').onclick = () => lb.close(); $('#lb-p').onclick = () => show(at - 1); $('#lb-n').onclick = () => show(at + 1);
 lb.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') show(at - 1); if (e.key === 'ArrowRight') show(at + 1); });
@@ -214,10 +214,10 @@ function eventCard({ r, t }) {
 let field = '', allPj = false;
 const keep = q => { const b = $(q), c = b.querySelector('[aria-pressed=true]'); if (!c) return; c.focus({ preventScroll: true }); const x = c.getBoundingClientRect(), y = b.getBoundingClientRect(); if (x.left < y.left + 16 || x.right > y.right - 40) b.scrollLeft += x.left - y.left - 40; };
 function rProjects() {
-  const P = rows('DuAn').filter(r => r.tenduan), F = [...new Set(P.flatMap(r => r.linhvuc.split(/\s*,\s*/)).filter(Boolean))];
+  const P = rows('DuAn').filter(r => r.tenduan), F = [...new Set(P.flatMap(r => (r.linhvuc || '').split(/\s*,\s*/)).filter(Boolean))];
   if (field && !F.includes(field)) field = '';
   $('#chips').replaceChildren(...['', ...F].map(f => el('button', { class: 'chip', type: 'button', 'aria-pressed': String(f === field), onclick: () => { field = f; rProjects(); keep('#chips'); } }, f || 'Tất cả')));
-  const list = P.filter(r => !field || r.linhvuc.split(/\s*,\s*/).includes(field)).sort((a, b) => isHot(b) - isHot(a) || (+b.nam || 0) - (+a.nam || 0));
+  const list = P.filter(r => !field || (r.linhvuc || '').split(/\s*,\s*/).includes(field)).sort((a, b) => isHot(b) - isHot(a) || (+b.nam || 0) - (+a.nam || 0));
   const big = field ? [] : list.filter(isHot).slice(0, 6), rest = list.filter(r => !big.includes(r)), few = matchMedia('(max-width:600px)').matches ? 4 : 6, some = allPj || field ? rest : rest.slice(0, few);
   const card = hot => r => {
     const link = safe(r.link), p = picturesOf(link, r.anh)[0];
@@ -243,7 +243,7 @@ function rGallery() {
 }
 function showShot(i) {
   const s = shots[i], st = $('#stage'); if (!s) return; shotAt = i;
-  const old = $('img,.blank', st), n = s.p ? img(s.p, '', '(max-width:900px) 92vw, 760px') : blank(); n.removeAttribute?.('loading');
+  const old = $('img,.blank', st), n = s.p ? img(s.p, '', '(max-width:900px) 92vw, 760px') : blank(); if (galSeen) n.removeAttribute?.('loading'); // chưa cuộn tới thì chưa tải ảnh lớn
   $$('.cap,.play', st).forEach(x => x.remove()); st.append(n, ...[s.vid && playTag(), s.cap && el('span', { class: 'cap' }, s.cap)].filter(Boolean));
   if (old) setTimeout(() => old.remove(), 650); $$('img,.blank', st).slice(0, -2).forEach(x => x.remove());
   st.setAttribute('aria-label', (s.vid ? 'Xem video: ' : 'Xem ảnh lớn: ') + (s.cap || '')); st.onclick = () => openLb(shots.map(x => x.item), i);
@@ -332,7 +332,7 @@ function rForm() {
   if (tabbed) open(pickAt); countPicks();
   const had = $$('#purposes input:checked').map(i => i.value), md = lines(cfg('dang_ky_muc_dich', 'Học thêm kỹ năng|Làm dự án, nghiên cứu|Tham gia cuộc thi|Tham quan, giao lưu|Hợp tác với Lab')).filter(t => t !== KHAC);
   $('#purposes').replaceChildren(...[...md, KHAC].map(t => el('label', {}, el('input', { type: 'checkbox', name: 'mucdich', value: t, checked: had.includes(t) }), el('span', {}, t))));
-  const v = src.forms?.dangky?.xem; $('#gform').hidden = !v; if (v) $('#gform').href = v;
+  const v = src.forms?.dangky?.xem; if (v) $('#gform').href = v;
 }
 function rFaq() {
   const Q = rows('HoiDap').filter(r => r.cauhoi), was = $$('#qs details[open] summary').map(n => n.textContent);
@@ -340,23 +340,32 @@ function rFaq() {
 }
 
 /* ---------- nhạc nền ---------- */
-const audio = new Audio(); audio.preload = 'none'; let tracks = [], ti = 0, armed = false;
-const mBtn = $('#music');
+/* Trình duyệt chỉ cho phát tiếng sau khi người xem chạm vào trang: bị chặn thì chờ lần chạm đầu tiên rồi phát.
+   Bấm tắt thì chỉ nhớ trong lần xem này, mở trang lần sau nhạc lại phát. */
+const audio = new Audio(); audio.preload = 'none'; let tracks = [], ti = 0, armed = false, want = false, quiet = false, bad = 0;
+const mBtn = $('#music'), TOUCH = ['pointerdown', 'pointerup', 'touchend', 'click', 'keydown'];
+let muted = false; try { muted = sessionStorage.getItem('lab-nhac') === 'tat'; localStorage.removeItem('lab-nhac'); } catch {}
 function rMusic() {
-  const was = tracks[ti]?.linknhac; tracks = rows('Nhac').filter(r => r.linknhac); if (was) ti = Math.max(0, tracks.findIndex(t => t.linknhac === was));
-  mBtn.hidden = !tracks.length || norm(cfg('nhac_nen', 'Bật')) === 'tat'; audio.volume = Math.min(1, Math.max(0, (+cfg('nhac_am_luong', '35') || 35) / 100));
+  const was = tracks[ti]?.linknhac; tracks = rows('Nhac').filter(r => safe(r.linknhac)); if (was) ti = Math.max(0, tracks.findIndex(t => t.linknhac === was));
+  mBtn.hidden = !tracks.length || norm(cfg('nhac_nen', 'Bật')) === 'tat'; const v = parseFloat(cfg('nhac_am_luong', '35')); audio.volume = Math.min(1, Math.max(0, (isNaN(v) ? 35 : v) / 100));
+  if (mBtn.hidden) { want = false; disarm(); audio.pause(); } else if (!want && !muted) { want = true; play(); }
 }
 function mark(on) { mBtn.classList.toggle('on', on); mBtn.setAttribute('aria-pressed', on); mBtn.setAttribute('aria-label', on ? 'Tắt nhạc nền' : 'Bật nhạc nền'); mBtn.title = on && tracks[ti] ? 'Đang phát: ' + [tracks[ti].tenbai, tracks[ti].tacgia].filter(Boolean).join(', ') + (tracks[ti].giayphep ? '. ' + tracks[ti].giayphep : '') : 'Bật nhạc nền'; }
-function play() { if (!tracks.length) return Promise.resolve(false); const u = new URL(safe(tracks[ti].linknhac), location.href).href; if (audio.src !== u) audio.src = u; return audio.play().then(() => (disarm(), true), () => false); }
-audio.addEventListener('playing', () => mark(true)); audio.addEventListener('pause', () => mark(false));
+function play() {
+  if (!want || quiet || document.hidden || !tracks.length) return;
+  const u = new URL(safe(tracks[ti].linknhac), location.href).href; if (audio.src !== u || audio.error) audio.src = u;
+  audio.play().catch(e => { if (e.name === 'NotAllowedError' && want) arm(); });
+}
+audio.addEventListener('play', () => { mark(true); disarm(); }); audio.addEventListener('pause', () => mark(false)); audio.addEventListener('playing', () => { bad = 0; });
 audio.addEventListener('ended', () => { ti = (ti + 1) % tracks.length; play(); });
-audio.addEventListener('error', () => { if (tracks.length > 1 && ti < tracks.length - 1) { ti++; play(); } else mark(false); });
-const first = e => { if (e.target.closest?.('#music')) return; play(); };
-function arm() { if (armed) return; armed = true; ['pointerup', 'keydown', 'touchend'].forEach(t => addEventListener(t, first, { passive: true })); }
-function disarm() { armed = false; ['pointerup', 'keydown', 'touchend'].forEach(t => removeEventListener(t, first)); }
-mBtn.onclick = () => { if (audio.paused) { store.set('lab-nhac', 'bat'); play(); } else { store.set('lab-nhac', 'tat'); disarm(); audio.pause(); } };
-function autoMusic() { if (mBtn.hidden || store.get('lab-nhac') === 'tat') return; play().then(ok => { if (!ok) arm(); }); }
-document.addEventListener('visibilitychange', () => { if (document.hidden && !audio.paused) { audio.pause(); audio.dataset.bg = '1'; } else if (!document.hidden && audio.dataset.bg) { delete audio.dataset.bg; play(); } });
+/* một bài lỗi thì sang bài kế; lỗi hết thì dừng, có mạng lại hoặc bấm nút thì thử lại */
+audio.addEventListener('error', () => { if (++bad < tracks.length) { ti = (ti + 1) % tracks.length; play(); } else { bad = 0; audio.pause(); mark(false); } });
+addEventListener('online', () => { if (audio.paused || audio.error) play(); });
+const first = e => { if (!e.target.closest?.('#music')) play(); };
+function arm() { if (armed) return; armed = true; TOUCH.forEach(t => addEventListener(t, first, { passive: true })); }
+function disarm() { armed = false; TOUCH.forEach(t => removeEventListener(t, first)); }
+mBtn.onclick = () => { want = !mBtn.classList.contains('on'); muted = !want; try { sessionStorage.setItem('lab-nhac', want ? 'bat' : 'tat'); } catch {} if (want) play(); else { disarm(); audio.pause(); mark(false); } };
+document.addEventListener('visibilitychange', () => { if (document.hidden) audio.pause(); else play(); });
 
 /* ---------- công tắc đèn ---------- */
 const den = $('#den');
@@ -460,13 +469,13 @@ $('#done-again').onclick = () => { $('#join-done').hidden = true; jf.hidden = fa
 jf.addEventListener('submit', async e => {
   e.preventDefault(); if (jNext.disabled) return; if (step < 3) return goStep(step + 1);
   const at = [1, 2, 3].find(k => jCheck[k]()); if (at) { const bad = jCheck[at](); if (at !== step) showStep(at); return fail(jErr, bad[0], jEl(bad[1])); }
-  jErr.hidden = true; if (bot(jf)) return fail(jErr, 'Trình duyệt đã tự điền một ô ẩn. Bạn tải lại trang rồi gửi lại giúp Lab.');
+  jErr.hidden = $('#j-alt').hidden = true; if (bot(jf)) return fail(jErr, 'Trình duyệt đã tự điền một ô ẩn. Bạn tải lại trang rồi gửi lại giúp Lab.');
   const team = jTeam(), name = jv('name'), phone = jv('phone'), kind = jKind(), group = isGroup(), member = isMember(); jNext.disabled = true; jNext.textContent = 'Đang gửi';
   try { await send('dangky', {
     loai: kind, theo: group ? 'Nhóm' : 'Cá nhân', donvi: group && jv('donvi'), name, phone, email: jv('email'), class: !group && jv('class'), khoa: !group && jv('khoa'), team, mucdich: jAims().join(', '), why: jv('why'),
     cccd: member && tight('cccd'), stk: member && tight('stk'), nganhang: member && jv('nganhang')
   }); jf.reset(); cheer(name, phone, team, kind); }
-  catch { fail(jErr, 'Chưa gửi được. Bạn kiểm tra mạng rồi bấm gửi lại, hoặc nhắn Zalo ' + cfg('dien_thoai', '094 673 41 11') + '.'); }
+  catch { fail(jErr, 'Chưa gửi được. Bạn kiểm tra mạng rồi bấm gửi lại, hoặc nhắn Zalo ' + cfg('dien_thoai', '094 673 41 11') + '.'); $('#j-alt').hidden = !src.forms?.dangky?.xem; }
   jNext.disabled = false; jNext.textContent = 'Gửi đăng ký';
 });
 fit(); showStep(1, false);
@@ -507,18 +516,19 @@ if (matchMedia('(hover:hover) and (prefers-reduced-motion:no-preference)').match
 /* ---------- khởi động ---------- */
 const R = { CauHinh: [rConfig, rEvents, rMusic], NhanSu: [rPeople], SuKien: [rEvents], DuAn: [rProjects], HinhAnh: [rGallery], DiaDiem: [rPlaces], GoiY: [rForm], DoiTac: [rPartners], TieuChi: [rCriteria], HoiDap: [rFaq], Nhac: [rMusic] };
 const draw = names => new Set(names.flatMap(n => R[n] || [])).forEach(f => { try { Promise.resolve(f()).catch(e => console.error(e)); } catch (e) { console.error(e); } });
-const json = u => fetch(u, { cache: 'no-cache' }).then(r => { if (!r.ok) throw new Error(u + ' ' + r.status); return r.json(); });
+/* mạng chập chờn thì thử lại hai lần */
+const json = (u, k = 2) => fetch(u, { cache: 'no-cache' }).then(r => { if (!r.ok) throw new Error(u + ' ' + r.status); return r.json(); }).catch(e => { if (!k) throw e; return new Promise(r => setTimeout(r, 900)).then(() => json(u, k - 1)); });
 async function live() {
   const S = src.sheet; if (!S?.goc) return; const ch = [];
-  const one = async ([n, gid]) => { const r = await fetch(`${S.goc}?gid=${gid}&single=true&output=csv`); if (!r.ok) throw 0; const v = toRows(await r.text()); if (v?.length && JSON.stringify(v) !== JSON.stringify(tabs[n])) { tabs[n] = v; ch.push(n); } };
+  const one = async ([n, gid]) => { const r = await fetch(`${S.goc}?gid=${gid}&single=true&output=csv`); if (!r.ok) throw 0; const v = toRows(await r.text()); if (v?.length && (S.cot?.[n] || []).every(k => k in v[0]) && JSON.stringify(v) !== JSON.stringify(tabs[n])) { tabs[n] = v; ch.push(n); } };
   const [first, ...rest] = Object.entries(S.tab || {}); if (!first) return;
   try { await one(first); } catch { return; } // sheet chưa xuất bản hoặc mất mạng: giữ nội dung đã lưu
   await Promise.all(rest.map(x => one(x).catch(() => {})));
   if (ch.length) draw(ch);
 }
 setTheme(root.dataset.theme);
-Promise.all([(window.duLieu || Promise.reject()).catch(() => json('data/site.json')), json('data/media.json').catch(() => ({})), json('data/nguon.json').catch(() => ({}))]).then(([s, m, n]) => {
-  tabs = s.tabs || {}; media = m; src = n; draw(Object.keys(R)); autoMusic();
+Promise.all([(window.duLieu || Promise.reject()).catch(() => json('data/site.json')).catch(() => ({})), json('data/media.json').catch(() => ({})), json('data/nguon.json').catch(() => ({}))]).then(([s, m, n]) => {
+  tabs = s.tabs || {}; media = m; src = n; draw(Object.keys(R));
   if (location.hash.length > 1) { try { $(location.hash)?.scrollIntoView(); } catch {} }
   (window.requestIdleCallback || (f => setTimeout(f, 600)))(live, { timeout: 3000 });
 }).catch(e => { console.error(e); draw(['CauHinh']); });

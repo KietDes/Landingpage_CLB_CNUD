@@ -61,7 +61,10 @@ def sync_content(src):
     for name, gid in sheet.get('tab', {}).items():
         try:
             rows = rows_of(get(f"{sheet['goc']}?gid={gid}&single=true&output=csv")[0].decode('utf-8'))
-            if rows:
+            thieu = [c for c in sheet.get('cot', {}).get(name, []) if rows and c not in rows[0]]
+            if thieu:
+                print('! giữ nội dung cũ của tab', name, 'vì thiếu cột', thieu)
+            elif rows:
                 site['tabs'][name] = rows
             else:
                 print('! bỏ qua tab', name, 'vì không đọc được dòng tiêu đề hoặc tab trống')

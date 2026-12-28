@@ -20,9 +20,6 @@
 (function(d){var t;try{t=localStorage.getItem('lab-den')}catch(e){}
 if(!t)t=matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';d.dataset.theme=t})(document.documentElement)
 </script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=MuseoModerno:wght@600;700;800&display=swap">
 <link rel="stylesheet" href="styles.css">
 <script>window.duLieu=fetch("data/site.json",{cache:"no-cache"}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json()});window.duLieu.catch(function(){})</script>
 <link rel="preload" as="image" href="assets/img/robot-cruzr.webp" imagesrcset="assets/img/robot-cruzr-520.webp 440w, assets/img/robot-cruzr.webp 700w" imagesizes="(max-width:760px) 54vw, 400px">
@@ -227,7 +224,7 @@ if(!t)t=matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';d.datas
       <div class="hp" aria-hidden="true"><label>Để trống ô này<input name="lab_trong" tabindex="-1" autocomplete="off"></label></div>
       <p class="err" id="join-err" role="alert" hidden></p>
       <div class="step-nav"><button class="btn ghost" type="button" id="j-back" hidden>Quay lại</button><button class="btn yellow" type="submit" id="j-next">Tiếp tục</button></div>
-      <p class="fine">Thông tin bạn gửi chỉ quản trị viên của Lab xem, không hiển thị công khai. <a id="gform" href="#" target="_blank" rel="noopener" hidden>Mở bằng Google Form</a></p>
+      <p class="fine" id="j-alt" hidden>Vẫn chưa gửi được? <a id="gform" href="#" target="_blank" rel="noopener">Điền bằng Google Form</a></p>
     </form>
     <div class="done" id="join-done" hidden tabindex="-1" aria-labelledby="done-t">
       <div class="cheer" aria-hidden="true"><img src="assets/img/robot-cruzr-520.webp" width="440" height="801" loading="lazy" alt=""><svg viewBox="0 0 700 1275"><ellipse cx="339" cy="202" rx="170" ry="150" fill="#0A1020"/><path d="M240 214q35-62 70 0M368 214q35-62 70 0M292 262q47 44 94 0"/></svg></div>

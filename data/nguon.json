@@ -14,7 +14,20 @@
    "HoiDap": 398814147,
    "Nhac": 928354342
   },
-  "phanhoi": 1600512042
+  "phanhoi": 1600512042,
+  "cot": {
+   "CauHinh": ["noidung", "ma"],
+   "NhanSu": ["vitri", "nhom", "hovaten"],
+   "SuKien": ["ngay", "tensukien"],
+   "DuAn": ["tenduan", "linhvuc"],
+   "HinhAnh": ["album", "linkanhvideohoacbaiviet"],
+   "DiaDiem": ["tendiadiem", "toado"],
+   "GoiY": ["goiy"],
+   "DoiTac": ["tendonvi", "logo"],
+   "TieuChi": ["tieuchi"],
+   "HoiDap": ["cauhoi", "traloi"],
+   "Nhac": ["linknhac"]
+  }
  },
  "forms": {
   "dangky": {
