@@ -27,8 +27,8 @@
    },
    {
     "nhom": "Đầu trang",
-    "muc": "Dòng thành tích",
-    "noidung": "Giải Nhất VietFuture Awards 2024 và 2025. Vô địch Vietnam IoT Hackathon 2017.",
+    "muc": "Thành tích (mỗi dòng một giải, 2 giây đổi một lần)",
+    "noidung": "Giải Nhất VietFuture Awards 2024 và 2025\nGiải Bạc Global Best M-Gov Award 2026 tại Dubai\nGiải Nhất APEC Innovation toàn quốc 2026\nGlobal Award, Intel AI Global Impact Festival 2025\nGiải Nhất video an toàn giao thông Đồng Nai 2026\nGiải Nhất Dong Nai Solution 2023\nVô địch Vietnam IoT Hackathon 2017",
     "ma": "dong_thanh_tich"
    },
    {
@@ -40,7 +40,7 @@
    {
     "nhom": "Giới thiệu",
     "muc": "Đoạn 1 (chữ lớn)",
-    "noidung": "T&A Lab (Technology and Application Lab) là nơi tân sinh viên, sinh viên đang học và cựu sinh viên ngồi chung một phòng, cùng nghiên cứu và cùng làm dự án.",
+    "noidung": "T&A Lab (Technology and Application) là nơi tân sinh viên, sinh viên đang học và cựu sinh viên ngồi chung một phòng, cùng nghiên cứu và cùng làm dự án.",
     "ma": "gioi_thieu_1"
    },
    {
@@ -52,13 +52,13 @@
    {
     "nhom": "Giới thiệu",
     "muc": "Ảnh lớn",
-    "noidung": "assets/img/ai-lead.webp",
+    "noidung": "assets/img/vtv-lab.webp",
     "ma": "gioi_thieu_anh_1"
    },
    {
     "nhom": "Giới thiệu",
     "muc": "Ảnh nhỏ",
-    "noidung": "assets/img/ai-team.webp",
+    "noidung": "assets/img/vtv-lab-2.webp",
     "ma": "gioi_thieu_anh_2"
    },
    {
@@ -76,7 +76,7 @@
    {
     "nhom": "Tiêu đề các phần",
     "muc": "Số năm hiện sẵn",
-    "noidung": "3",
+    "noidung": "2",
     "ma": "so_nam_hien"
    },
    {
@@ -90,6 +90,18 @@
     "muc": "Hình ảnh",
     "noidung": "Hình ảnh và video",
     "ma": "hinh_anh_tieu_de"
+   },
+   {
+    "nhom": "Tiêu đề các phần",
+    "muc": "Nơi đã quay",
+    "noidung": "Những nơi đã đến quay",
+    "ma": "dia_diem_tieu_de"
+   },
+   {
+    "nhom": "Tiêu đề các phần",
+    "muc": "Mô tả nơi đã quay",
+    "noidung": "Từ rừng thông Đà Lạt đến đất mũi Cà Mau, đội truyền thông của Lab đã mang máy đi khắp phía Nam.",
+    "ma": "dia_diem_mo_ta"
    },
    {
     "nhom": "Tiêu đề các phần",
@@ -130,8 +142,14 @@
    {
     "nhom": "Liên hệ",
     "muc": "Tọa độ bản đồ",
-    "noidung": "10.953022, 106.801869",
+    "noidung": "10.9530222, 106.8022549",
     "ma": "toa_do"
+   },
+   {
+    "nhom": "Liên hệ",
+    "muc": "Link Google Maps",
+    "noidung": "https://maps.app.goo.gl/UbZzpaVaMZdtdH2r5",
+    "ma": "link_ban_do"
    },
    {
     "nhom": "Liên hệ",
@@ -164,6 +182,36 @@
     "ma": "facebook_ten"
    },
    {
+    "nhom": "Kênh đã làm",
+    "muc": "Tiêu đề",
+    "noidung": "Các kênh Lab đang làm",
+    "ma": "kenh_tieu_de"
+   },
+   {
+    "nhom": "Kênh đã làm",
+    "muc": "Link YouTube",
+    "noidung": "",
+    "ma": "kenh_youtube"
+   },
+   {
+    "nhom": "Kênh đã làm",
+    "muc": "Link Instagram",
+    "noidung": "",
+    "ma": "kenh_instagram"
+   },
+   {
+    "nhom": "Kênh đã làm",
+    "muc": "Link Facebook",
+    "noidung": "https://www.facebook.com/lhub304",
+    "ma": "kenh_facebook"
+   },
+   {
+    "nhom": "Kênh đã làm",
+    "muc": "Link TikTok",
+    "noidung": "",
+    "ma": "kenh_tiktok"
+   },
+   {
     "nhom": "Nhạc nền",
     "muc": "Bật hoặc tắt",
     "noidung": "Bật",
@@ -178,7 +226,7 @@
    {
     "nhom": "Khác",
     "muc": "Lời chào trong chat",
-    "noidung": "Chào bạn! Bạn muốn hỏi gì về T&A Lab?",
+    "noidung": "Chào bạn! Lab giúp được gì cho bạn?",
     "ma": "chat_chao"
    },
    {
@@ -191,10 +239,10 @@
   "NhanSu": [
    {
     "hienthi": "Hiện",
-    "vitri": "Giảng viên đồng hành",
+    "vitri": "Cố vấn câu lạc bộ",
     "nhom": "",
     "hovaten": "ThS. Nguyễn Minh Sơn",
-    "nhiemvu": "Phó Trưởng khoa Công nghệ Thông tin. Đồng hành cùng các đội thi và là đầu mối liên hệ của CLB.",
+    "nhiemvu": "Phó Trưởng khoa Công nghệ Thông tin",
     "anh": "",
     "linkcanhan": ""
    },
@@ -202,7 +250,7 @@
     "hienthi": "Hiện",
     "vitri": "Chủ nhiệm",
     "nhom": "",
-    "hovaten": "",
+    "hovaten": "Phan Thị Hường",
     "nhiemvu": "Định hướng hoạt động, đại diện CLB làm việc với Khoa và đối tác.",
     "anh": "",
     "linkcanhan": ""
@@ -211,7 +259,7 @@
     "hienthi": "Hiện",
     "vitri": "Phó chủ nhiệm",
     "nhom": "",
-    "hovaten": "",
+    "hovaten": "Nguyễn Tuấn Kiệt",
     "nhiemvu": "Điều phối các nhóm, theo dõi tiến độ dự án và chăm lo thành viên.",
     "anh": "",
     "linkcanhan": ""
@@ -220,7 +268,7 @@
     "hienthi": "Hiện",
     "vitri": "Trưởng nhóm",
     "nhom": "AI và Robotics",
-    "hovaten": "Bùi Xuân Cảnh",
+    "hovaten": "Nguyễn Khắc Hoàng",
     "nhiemvu": "Thị giác máy tính, robot dịch vụ, xe tự hành và chương trình AI cho học sinh.",
     "anh": "",
     "linkcanhan": ""
@@ -228,18 +276,9 @@
    {
     "hienthi": "Hiện",
     "vitri": "Trưởng nhóm",
-    "nhom": "IoT",
-    "hovaten": "",
-    "nhiemvu": "Cảm biến, mạch điều khiển và thiết bị thông minh kết nối Internet.",
-    "anh": "",
-    "linkcanhan": ""
-   },
-   {
-    "hienthi": "Hiện",
-    "vitri": "Trưởng nhóm",
-    "nhom": "In 3D",
-    "hovaten": "",
-    "nhiemvu": "Dựng mô hình, in và hoàn thiện vỏ máy, chi tiết robot.",
+    "nhom": "IoT và In 3D",
+    "hovaten": "Nguyễn Hữu Lộc",
+    "nhiemvu": "Cảm biến, mạch điều khiển, thiết bị thông minh, dựng và in vỏ máy, chi tiết robot.",
     "anh": "",
     "linkcanhan": ""
    },
@@ -247,7 +286,7 @@
     "hienthi": "Hiện",
     "vitri": "Trưởng nhóm",
     "nhom": "Lập trình",
-    "hovaten": "",
+    "hovaten": "Nguyễn Tấn Phát",
     "nhiemvu": "Web, ứng dụng di động, máy chủ và dữ liệu cho các dự án của Lab.",
     "anh": "",
     "linkcanhan": ""
@@ -256,13 +295,57 @@
     "hienthi": "Hiện",
     "vitri": "Trưởng nhóm",
     "nhom": "Truyền thông",
-    "hovaten": "",
+    "hovaten": "Nguyễn Đoàn Trường Giang",
     "nhiemvu": "T&A Media: quay phim, chụp ảnh, thiết kế và livestream sự kiện.",
     "anh": "",
     "linkcanhan": ""
    }
   ],
   "SuKien": [
+   {
+    "hienthi": "Hiện",
+    "noibat": "Có",
+    "ngay": "20/12/2026",
+    "tensukien": "Cuộc thi video an toàn giao thông 2026",
+    "linkbaiviet": "https://www.facebook.com/share/p/1KhKkCYSjh/",
+    "ketqua": "Giải Nhất",
+    "mota": "Video \"Không sao đâu\" đứng đầu hơn 40 tác phẩm dự thi do Thành đoàn Đồng Nai tổ chức.",
+    "linkvideo": "",
+    "anh": ""
+   },
+   {
+    "hienthi": "Hiện",
+    "noibat": "Có",
+    "ngay": "19/12/2026",
+    "tensukien": "Trao giải The Lens Story 2026",
+    "linkbaiviet": "https://cs.lhu.edu.vn/166/55129/The-Lens-Story-2026.html",
+    "ketqua": "",
+    "mota": "Triển lãm và công bố giải cuộc thi ảnh \"Di sản Đồng Nai qua ống kính\" tại hội trường A301.",
+    "linkvideo": "",
+    "anh": "assets/img/lens-tap-the.webp, assets/img/lens-chung-ket.webp, assets/img/lens-trao-giai.webp"
+   },
+   {
+    "hienthi": "Hiện",
+    "noibat": "Không",
+    "ngay": "15/12/2026",
+    "tensukien": "Cuộc thi Bảo vệ quyền lợi người tiêu dùng",
+    "linkbaiviet": "https://cs.lhu.edu.vn/166/55082/MarMi.html",
+    "ketqua": "Giải Khuyến khích",
+    "mota": "Đội MarMi vào nhóm 6 đội chung kết toàn quốc với chiến dịch \"Lời vàng - Hàng thật\" chống đánh giá ảo.",
+    "linkvideo": "",
+    "anh": "assets/img/marmi.webp, assets/img/marmi-2.webp"
+   },
+   {
+    "hienthi": "Hiện",
+    "noibat": "Không",
+    "ngay": "26/11/2026",
+    "tensukien": "Dong Nai Youth Hackathon 2026",
+    "linkbaiviet": "",
+    "ketqua": "Nhận bằng khen",
+    "mota": "Các đội lập trình suốt ngày hội Trại thanh niên số, làm giải pháp cho Đoàn viên số và chống lừa đảo.",
+    "linkvideo": "",
+    "anh": "assets/img/hackathon-dn.webp, assets/img/trai-thanh-nien.webp"
+   },
    {
     "hienthi": "Hiện",
     "noibat": "Có",
@@ -299,6 +382,39 @@
    {
     "hienthi": "Hiện",
     "noibat": "Không",
+    "ngay": "10/11/2026",
+    "tensukien": "Chụp ảnh thực tế tại Chùa Ông",
+    "linkbaiviet": "",
+    "ketqua": "",
+    "mota": "Buổi thực hành ngoài trời của cuộc thi The Lens Story, chụp di sản bên sông Đồng Nai.",
+    "linkvideo": "",
+    "anh": "assets/img/chua-ong.webp, assets/img/chua-ong-2.webp"
+   },
+   {
+    "hienthi": "Hiện",
+    "noibat": "Không",
+    "ngay": "06/11/2026",
+    "tensukien": "Workshop Light và Color Mood",
+    "linkbaiviet": "",
+    "ketqua": "",
+    "mota": "Học cách đặt ánh sáng và chỉnh màu ảnh, chuẩn bị bài dự thi The Lens Story.",
+    "linkvideo": "",
+    "anh": "assets/img/lens-anh-sang.webp"
+   },
+   {
+    "hienthi": "Hiện",
+    "noibat": "Không",
+    "ngay": "03/11/2026",
+    "tensukien": "Cuộc thi Tổ quốc bình yên",
+    "linkbaiviet": "https://lhu.edu.vn/21/54428/Tu-bai-tap-nam-nhat-den-giai-B-toan-quoc-sinh-vien-Truyen-thong-da-phuong-tien-LHU-khang-dinh-nang-luc-thuc-chien.html",
+    "ketqua": "Giải B toàn quốc",
+    "mota": "Video \"Ảo\" của lớp 25MC113 đoạt giải trong 3.477 tác phẩm trên cả nước.",
+    "linkvideo": "",
+    "anh": "assets/img/video-ao.webp, assets/img/video-ao-2.webp"
+   },
+   {
+    "hienthi": "Hiện",
+    "noibat": "Không",
     "ngay": "23/10/2026",
     "tensukien": "Phát động cuộc thi ảnh The Lens Story 2026",
     "linkbaiviet": "",
@@ -310,13 +426,233 @@
    {
     "hienthi": "Hiện",
     "noibat": "Không",
+    "ngay": "17/10/2026",
+    "tensukien": "Tổng kết năm học và chào đón tân sinh viên",
+    "linkbaiviet": "",
+    "ketqua": "",
+    "mota": "Khen thưởng thành viên có thành tích trong năm học 2025-2026 và đón khóa mới.",
+    "linkvideo": "",
+    "anh": "assets/img/tong-ket-26.webp, assets/img/tong-ket-26-2.webp"
+   },
+   {
+    "hienthi": "Hiện",
+    "noibat": "Không",
+    "ngay": "10/10/2026",
+    "tensukien": "Không gian đổi mới sáng tạo Bình Phước",
+    "linkbaiviet": "",
+    "ketqua": "",
+    "mota": "Lab mang robot và máy in 3D đến trình diễn tại lễ ra mắt ở phường Bình Phước.",
+    "linkvideo": "",
+    "anh": "assets/img/binh-phuoc-3.webp"
+   },
+   {
+    "hienthi": "Hiện",
+    "noibat": "Không",
+    "ngay": "08/10/2026",
+    "tensukien": "Workshop Bản lĩnh thực chiến",
+    "linkbaiviet": "",
+    "ketqua": "",
+    "mota": "Xử lý rủi ro và sự cố kỹ thuật ngay trong lúc livestream.",
+    "linkvideo": "",
+    "anh": "assets/img/livestream-ws.webp, assets/img/livestream-ws-2.webp"
+   },
+   {
+    "hienthi": "Hiện",
+    "noibat": "Không",
+    "ngay": "29/09/2026",
+    "tensukien": "Làm báo cùng Tuổi Trẻ",
+    "linkbaiviet": "https://cs.lhu.edu.vn/166/53782/Hon-100-sinh-vien-Truyen-thong-Da-phuong-tien-LHU-hoc-Lam-bao-cung-Tuoi-Tre.html",
+    "ketqua": "",
+    "mota": "Hơn 100 sinh viên học làm báo tại tòa soạn và đi thực tế ở TP. Hồ Chí Minh.",
+    "linkvideo": "",
+    "anh": "assets/img/lam-bao.webp, assets/img/lam-bao-2.webp"
+   },
+   {
+    "hienthi": "Hiện",
+    "noibat": "Không",
+    "ngay": "22/09/2026",
+    "tensukien": "Đón đoàn Đại học Huế",
+    "linkbaiviet": "",
+    "ketqua": "",
+    "mota": "Đoàn tham quan phòng Lab và trao đổi cùng sinh viên.",
+    "linkvideo": "",
+    "anh": "assets/img/dh-hue.webp"
+   },
+   {
+    "hienthi": "Hiện",
+    "noibat": "Không",
+    "ngay": "09/2026",
+    "tensukien": "Đón TS. Hani Dewi Ariessanti, Indonesia",
+    "linkbaiviet": "",
+    "ketqua": "",
+    "mota": "Khách mời giao lưu và làm việc cùng sinh viên Khoa Công nghệ Thông tin.",
+    "linkvideo": "",
+    "anh": "assets/img/hani.webp"
+   },
+   {
+    "hienthi": "Hiện",
+    "noibat": "Không",
+    "ngay": "18/08/2026",
+    "tensukien": "Lễ ký kết giữa LHU và Báo Tuổi Trẻ",
+    "linkbaiviet": "https://cs.lhu.edu.vn/166/53713/Sinh-vien-khoa-CNTT-ung-dung-NFC-trong-su-kien-ky-ket-hop-tac-cung-bao-Tuoi-Tre.html",
+    "ketqua": "",
+    "mota": "Sinh viên làm thẻ NFC và trang giới thiệu dùng ngay tại buổi lễ.",
+    "linkvideo": "",
+    "anh": "assets/img/mou-tuoi-tre-2.webp, assets/img/mou-tuoi-tre.webp"
+   },
+   {
+    "hienthi": "Hiện",
+    "noibat": "Không",
     "ngay": "29/05/2026",
     "tensukien": "AI Discovery Hackathon 2026",
     "linkbaiviet": "https://congdoan.lhu.edu.vn/749/53178/AI-Discovery-Hackathon-2026-A-Journey-of-Innovation-and-Breakthrough-with-Artificial-Intelligence.html",
     "ketqua": "",
     "mota": "11 đội với 23 sinh viên thi liên tục 5 giờ ở vòng chung kết, làm sản phẩm AI cho học tập và đời sống.",
     "linkvideo": "",
+    "anh": "assets/img/ai-discovery.webp, assets/img/ai-discovery-2.webp"
+   },
+   {
+    "hienthi": "Hiện",
+    "noibat": "Không",
+    "ngay": "05/2026",
+    "tensukien": "Hội thi Sáng tạo kỹ thuật tỉnh Đắk Lắk",
+    "linkbaiviet": "",
+    "ketqua": "Giải Ba",
+    "mota": "Mô hình đếm cá tự động FishCounting dùng thị giác máy tính cho nuôi trồng thủy sản.",
+    "linkvideo": "",
+    "anh": "assets/img/fishcounting.webp"
+   },
+   {
+    "hienthi": "Hiện",
+    "noibat": "Có",
+    "ngay": "17/05/2026",
+    "tensukien": "APEC Innovation toàn quốc",
+    "linkbaiviet": "https://cs.lhu.edu.vn/166/52742/APEC-Innovation.html",
+    "ketqua": "Giải Nhất",
+    "mota": "Đội LHU Adley chinh phục ban giám khảo tại Hà Nội bằng sách điện tử cho người khiếm thị.",
+    "linkvideo": "",
+    "anh": "assets/img/apec.webp, assets/img/apec-2.webp"
+   },
+   {
+    "hienthi": "Hiện",
+    "noibat": "Không",
+    "ngay": "08/05/2026",
+    "tensukien": "LHU EPICS lần 8",
+    "linkbaiviet": "",
+    "ketqua": "",
+    "mota": "Sân chơi kỹ thuật phục vụ cộng đồng, tổ chức cùng ASU và Dow.",
+    "linkvideo": "",
+    "anh": "assets/img/epics-8-2.webp, assets/img/epics-8.webp"
+   },
+   {
+    "hienthi": "Hiện",
+    "noibat": "Không",
+    "ngay": "11/04/2026",
+    "tensukien": "LHU FPV",
+    "linkbaiviet": "",
+    "ketqua": "",
+    "mota": "Làm quen drone góc nhìn thứ nhất: lắp máy, đeo kính và tập bay.",
+    "linkvideo": "",
+    "anh": "assets/img/fpv-2.webp, assets/img/fpv.webp"
+   },
+   {
+    "hienthi": "Hiện",
+    "noibat": "Có",
+    "ngay": "04/02/2026",
+    "tensukien": "Global Best M-Gov Award 2026, Dubai",
+    "linkbaiviet": "https://baodongnai.com.vn/chuyen-doi-so/202602/du-an-tri-tue-nhan-tao-cua-truong-dai-hoc-lac-hong-gianh-giai-bac-toan-cau-tai-uae-2472e6e/",
+    "ketqua": "Giải Bạc toàn cầu",
+    "mota": "Dự án Your Voice vượt hơn 5.000 dự án từ 126 quốc gia và vùng lãnh thổ, nhận thưởng 25.000 USD.",
+    "linkvideo": "",
     "anh": ""
+   },
+   {
+    "hienthi": "Hiện",
+    "noibat": "Không",
+    "ngay": "2026",
+    "tensukien": "IC Project 2026",
+    "linkbaiviet": "https://cs.lhu.edu.vn/166/53181/ICproject-noi-y-tuong-cong-nghe-duoc-thap-sang.html",
+    "ketqua": "",
+    "mota": "Chung kết sân chơi sản phẩm công nghệ thường niên của Khoa Công nghệ Thông tin.",
+    "linkvideo": "",
+    "anh": "assets/img/ic-project.webp, assets/img/ic-project-2.webp"
+   },
+   {
+    "hienthi": "Hiện",
+    "noibat": "Có",
+    "ngay": "31/12/2025",
+    "tensukien": "Countdown Trấn Biên 2026",
+    "linkbaiviet": "https://en-cs.lhu.edu.vn/749/50873/Countdown-Long-Khanh-Tran-Bien-2026-A-Journey-of-Growth-Beyond-the-Textbooks.html",
+    "ketqua": "",
+    "mota": "T&A Media livestream, chạy laser mapping và bay drone tại đêm đón năm mới bên bờ sông Đồng Nai.",
+    "linkvideo": "",
+    "anh": "assets/img/countdown-2.webp, assets/img/countdown-san.webp, assets/img/countdown-quay-2.webp, assets/img/countdown-ban.webp"
+   },
+   {
+    "hienthi": "Hiện",
+    "noibat": "Có",
+    "ngay": "23/12/2025",
+    "tensukien": "Countdown Long Khánh 2026",
+    "linkbaiviet": "https://en-cs.lhu.edu.vn/749/50873/Countdown-Long-Khanh-Tran-Bien-2026-A-Journey-of-Growth-Beyond-the-Textbooks.html",
+    "ketqua": "",
+    "mota": "Đội kỹ thuật và truyền thông phục vụ chuỗi đêm diễn đón năm mới tại sân vận động Long Khánh.",
+    "linkvideo": "",
+    "anh": "assets/img/countdown.webp, assets/img/countdown-doi.webp, assets/img/countdown-quay.webp"
+   },
+   {
+    "hienthi": "Hiện",
+    "noibat": "Không",
+    "ngay": "14/12/2025",
+    "tensukien": "Giáng sinh T&A Lab",
+    "linkbaiviet": "",
+    "ketqua": "",
+    "mota": "Buổi tối Giáng sinh của các thành viên.",
+    "linkvideo": "",
+    "anh": "assets/img/giang-sinh.webp, assets/img/giang-sinh-2.webp"
+   },
+   {
+    "hienthi": "Hiện",
+    "noibat": "Không",
+    "ngay": "22/10/2025",
+    "tensukien": "Mở hộp 25 máy ảnh Canon",
+    "linkbaiviet": "",
+    "ketqua": "",
+    "mota": "Lớp 25MC112 mở hộp và chụp thử dàn máy mới.",
+    "linkvideo": "",
+    "anh": "assets/img/unbox-canon.webp, assets/img/unbox-canon-2.webp"
+   },
+   {
+    "hienthi": "Hiện",
+    "noibat": "Không",
+    "ngay": "20/10/2025",
+    "tensukien": "Livestream hội thi áo dài tỉnh Đồng Nai",
+    "linkbaiviet": "",
+    "ketqua": "",
+    "mota": "T&A Media phụ trách truyền hình trực tiếp hội thi áo dài, áo bà ba.",
+    "linkvideo": "",
+    "anh": "assets/img/ao-dai-live.webp, assets/img/ao-dai-live-2.webp"
+   },
+   {
+    "hienthi": "Hiện",
+    "noibat": "Không",
+    "ngay": "13/10/2025",
+    "tensukien": "Intel AI Global Impact Festival 2025",
+    "linkbaiviet": "https://cs.lhu.edu.vn/166/50302/Intel-AI-Global-Impact-Festival.html",
+    "ketqua": "Global Award",
+    "mota": "Your Voice là một trong hai dự án Việt Nam đoạt giải toàn cầu, trong hơn 1.000 dự án từ 33 quốc gia.",
+    "linkvideo": "",
+    "anh": "assets/img/intel-gif.webp"
+   },
+   {
+    "hienthi": "Hiện",
+    "noibat": "Không",
+    "ngay": "25/09/2025",
+    "tensukien": "Huashang Mini Game Challenge, Trung Quốc",
+    "linkbaiviet": "https://cs.lhu.edu.vn/166/50094/CNTT-LHU-Toa-Sang-Tren-San-Choi-Quoc-Te.html",
+    "ketqua": "Giải Đặc biệt",
+    "mota": "Đội LHU Adley là đại diện Việt Nam duy nhất trong 5 đội đoạt giải, với trò chơi Bí mật Tử Cấm Thành.",
+    "linkvideo": "",
+    "anh": "assets/img/huashang.webp, assets/img/huashang-2.webp"
    },
    {
     "hienthi": "Hiện",
@@ -327,18 +663,84 @@
     "ketqua": "Giải Nhất và Giải Tiềm năng",
     "mota": "Sinh viên Khoa Công nghệ Thông tin nhận Giải Nhất với dự án Công cụ AI phản hồi nội dung số, và Giải Tiềm năng với EduFlex, trong 211 đề cử từ 46 trường.",
     "linkvideo": "",
-    "anh": "assets/img/vf25.webp, assets/img/vf25-team.webp"
+    "anh": "assets/img/vf25-san-khau.webp, assets/img/vf25.webp, assets/img/vf25-team.webp"
+   },
+   {
+    "hienthi": "Hiện",
+    "noibat": "Không",
+    "ngay": "28/08/2025",
+    "tensukien": "Seminar nội bộ T&A Lab",
+    "linkbaiviet": "",
+    "ketqua": "",
+    "mota": "Buổi chia sẻ chuyên môn của thành viên Lab.",
+    "linkvideo": "",
+    "anh": "assets/img/seminar-canh.webp"
+   },
+   {
+    "hienthi": "Hiện",
+    "noibat": "Không",
+    "ngay": "28/07/2025",
+    "tensukien": "Sinh viên thế hệ mới 2025 cùng VTV",
+    "linkbaiviet": "https://cs.lhu.edu.vn/166/49543/Sinh-vien-the-he-moi-2025.html",
+    "ketqua": "",
+    "mota": "10 sinh viên LHU làm việc trực tiếp với ban giám khảo chương trình tại Đài Truyền hình Việt Nam.",
+    "linkvideo": "",
+    "anh": ""
+   },
+   {
+    "hienthi": "Hiện",
+    "noibat": "Không",
+    "ngay": "06/2025",
+    "tensukien": "Livestream giải đề thi tốt nghiệp THPT",
+    "linkbaiviet": "",
+    "ketqua": "",
+    "mota": "Lab dựng phòng thu tại B304, phát trực tiếp các buổi giải đề cho học sinh lớp 12.",
+    "linkvideo": "",
+    "anh": "assets/img/giai-de.webp, assets/img/giai-de-2.webp"
+   },
+   {
+    "hienthi": "Hiện",
+    "noibat": "Không",
+    "ngay": "06/01/2025",
+    "tensukien": "Chuyến xe về Tết 2025",
+    "linkbaiviet": "",
+    "ketqua": "",
+    "mota": "Đưa sinh viên về quê đón Tết, Lab phụ trách hình ảnh cho buổi lễ.",
+    "linkvideo": "",
+    "anh": "assets/img/chuyen-xe-25.webp, assets/img/chuyen-xe-25-2.webp"
+   },
+   {
+    "hienthi": "Hiện",
+    "noibat": "Không",
+    "ngay": "01/01/2025",
+    "tensukien": "Year End Party",
+    "linkbaiviet": "",
+    "ketqua": "",
+    "mota": "Tiệc tất niên của câu lạc bộ, đúng ngày đầu năm mới.",
+    "linkvideo": "",
+    "anh": "assets/img/tiec-cuoi-nam-25.webp, assets/img/tiec-cuoi-nam-25-2.webp"
    },
    {
     "hienthi": "Hiện",
     "noibat": "Có",
-    "ngay": "02/12/2024",
+    "ngay": "03/12/2024",
     "tensukien": "VietFuture Awards 2024",
     "linkbaiviet": "https://en.lhu.edu.vn/378/47680/Proud-LHU-students-at-VietFuture-Awards-2024.html",
     "ketqua": "Giải Nhất và Giải Ba",
     "mota": "Đội LHU ST AI nhận Giải Nhất với dự án dùng AI phân loại và định giá kén tằm. Đội LHU Synergasía nhận Giải Ba với hệ thống chấm bài tự động trên LMS.",
     "linkvideo": "",
     "anh": "assets/img/vf24.webp"
+   },
+   {
+    "hienthi": "Hiện",
+    "noibat": "Không",
+    "ngay": "30/11/2024",
+    "tensukien": "Tổng kết T&A Lab 2024",
+    "linkbaiviet": "",
+    "ketqua": "",
+    "mota": "Nhìn lại một năm và trao giấy khen cho thành viên.",
+    "linkvideo": "",
+    "anh": "assets/img/tong-ket-24.webp, assets/img/tk-2.webp, assets/img/tk-4.webp"
    },
    {
     "hienthi": "Hiện",
@@ -350,6 +752,50 @@
     "mota": "Robot Cruzr của nhóm AI và Robotics đón khách và biểu diễn trên sân khấu.",
     "linkvideo": "",
     "anh": "assets/img/cds24.webp, assets/img/cds24-robot.webp"
+   },
+   {
+    "hienthi": "Hiện",
+    "noibat": "Có",
+    "ngay": "22/09/2024",
+    "tensukien": "Chung kết Robo G toàn quốc",
+    "linkbaiviet": "https://lhu.edu.vn/118/47393/Robo-G.html",
+    "ketqua": "3 giải thưởng",
+    "mota": "Đội của Lab nhận giải Khuyến khích, Best Innovation và Best Application Idea, sau khi đứng đầu vòng tỉnh.",
+    "linkvideo": "",
+    "anh": "assets/img/robog-qg.webp, assets/img/robog-qg-2.webp, assets/img/robog-qg-3.webp"
+   },
+   {
+    "hienthi": "Hiện",
+    "noibat": "Không",
+    "ngay": "16/09/2024",
+    "tensukien": "Student Fest 2024",
+    "linkbaiviet": "",
+    "ketqua": "",
+    "mota": "Gian hàng trò chơi của Lab trong ngày hội đón tân sinh viên.",
+    "linkvideo": "",
+    "anh": "assets/img/student-fest.webp, assets/img/fest.webp, assets/img/student-fest-2.webp"
+   },
+   {
+    "hienthi": "Hiện",
+    "noibat": "Không",
+    "ngay": "29/07/2024",
+    "tensukien": "Mùa hè xanh 2024",
+    "linkbaiviet": "",
+    "ketqua": "",
+    "mota": "Chương trình Tặng máy tính, trao tri thức, chuyển đổi số của sinh viên tình nguyện.",
+    "linkvideo": "",
+    "anh": "assets/img/mua-he-xanh.webp, assets/img/mua-he-xanh-2.webp"
+   },
+   {
+    "hienthi": "Hiện",
+    "noibat": "Không",
+    "ngay": "26/07/2024",
+    "tensukien": "Đón Đại học Rajamangala Lanna, Thái Lan",
+    "linkbaiviet": "",
+    "ketqua": "",
+    "mota": "Đoàn đến thăm phòng Lab B304.",
+    "linkvideo": "",
+    "anh": "assets/img/thai-lan.webp"
    },
    {
     "hienthi": "Hiện",
@@ -369,7 +815,7 @@
     "tensukien": "Đoàn doanh nghiệp Đài Loan thăm Lab",
     "linkbaiviet": "",
     "ketqua": "",
-    "mota": "Đoàn xem sinh viên trình diễn robot và sản phẩm tại phòng AI Lab.",
+    "mota": "Đoàn xem sinh viên trình diễn robot và sản phẩm.",
     "linkvideo": "",
     "anh": "assets/img/tw-group.webp, assets/img/tw-robot.webp"
    },
@@ -387,6 +833,17 @@
    {
     "hienthi": "Hiện",
     "noibat": "Không",
+    "ngay": "10/07/2024",
+    "tensukien": "Kỷ yếu khóa 20 tại Phan Thiết",
+    "linkbaiviet": "",
+    "ketqua": "",
+    "mota": "Đội truyền thông đi cùng, quay phim và chụp ảnh trọn chuyến team building.",
+    "linkvideo": "",
+    "anh": "assets/img/phan-thiet.webp, assets/img/phan-thiet-2.webp"
+   },
+   {
+    "hienthi": "Hiện",
+    "noibat": "Không",
     "ngay": "14/06/2024",
     "tensukien": "Khởi động cuộc thi Robo G",
     "linkbaiviet": "https://web.facebook.com/airobotic.edu.vn/posts/pfbid037b5LbaQSjFshNwxKxvBrMDQjC2sVk5KArsMayw9Y8hSk6SfN5EbyNLMwo96BMYJRl",
@@ -394,6 +851,17 @@
     "mota": "Buổi kick-off tại Đại học Văn Lang cho các bạn trẻ thích AI và robot.",
     "linkvideo": "",
     "anh": "assets/img/robo-g.webp"
+   },
+   {
+    "hienthi": "Hiện",
+    "noibat": "Không",
+    "ngay": "26/03/2024",
+    "tensukien": "VTV ghi hình cơ sở vật chất",
+    "linkbaiviet": "",
+    "ketqua": "",
+    "mota": "Ghi hình phòng Lab, robot Cruzr và các nhóm đang làm việc.",
+    "linkvideo": "",
+    "anh": "assets/img/vtv-lab-3.webp, assets/img/vtv-lab-4.webp"
    },
    {
     "hienthi": "Hiện",
@@ -408,6 +876,17 @@
    },
    {
     "hienthi": "Hiện",
+    "noibat": "Không",
+    "ngay": "11/2023",
+    "tensukien": "Robot thủ thư AI",
+    "linkbaiviet": "https://nld.com.vn/viec-lam/thu-thu-ai-huong-dan-tu-a-z-20231111212626825.htm",
+    "ketqua": "",
+    "mota": "Robot Cruzr đứng ở thư viện, dẫn sinh viên đến đúng kệ sách. Báo Người Lao Động đưa tin.",
+    "linkvideo": "",
+    "anh": "assets/img/thu-thu-ai.webp"
+   },
+   {
+    "hienthi": "Hiện",
     "noibat": "Có",
     "ngay": "15/10/2023",
     "tensukien": "Dong Nai Solution 2023",
@@ -416,6 +895,17 @@
     "mota": "Đội LHU Adley thắng cuộc thi tìm giải pháp chuyển đổi số tỉnh Đồng Nai với dự án Food Connection Apps.",
     "linkvideo": "",
     "anh": "assets/img/dong-nai-solution.webp"
+   },
+   {
+    "hienthi": "Hiện",
+    "noibat": "Không",
+    "ngay": "25/09/2023",
+    "tensukien": "Đón đoàn Đại sứ quán Hoa Kỳ",
+    "linkbaiviet": "",
+    "ketqua": "",
+    "mota": "Đoàn thăm phòng Lab và trò chuyện cùng sinh viên.",
+    "linkvideo": "",
+    "anh": "assets/img/my-tham.webp, assets/img/my-tham-2.webp"
    },
    {
     "hienthi": "Hiện",
@@ -441,6 +931,50 @@
    },
    {
     "hienthi": "Hiện",
+    "noibat": "Không",
+    "ngay": "24/12/2022",
+    "tensukien": "Liên hoan câu lạc bộ 2022",
+    "linkbaiviet": "",
+    "ketqua": "",
+    "mota": "Thành viên quây quần cuối năm ngay tại phòng học.",
+    "linkvideo": "",
+    "anh": "assets/img/lien-hoan-22.webp, assets/img/lien-hoan-22-2.webp"
+   },
+   {
+    "hienthi": "Hiện",
+    "noibat": "Không",
+    "ngay": "18/03/2022",
+    "tensukien": "Thiết kế sáng tạo xử lý tín hiệu số, Đài Loan",
+    "linkbaiviet": "https://cs.lhu.edu.vn/166/40648/STUST.html",
+    "ketqua": "Giải Xuất sắc",
+    "mota": "Đội liên khoa Công nghệ Thông tin, Ngôn ngữ Anh và Cơ điện dự thi quốc tế do Đại học STUST tổ chức.",
+    "linkvideo": "",
+    "anh": ""
+   },
+   {
+    "hienthi": "Hiện",
+    "noibat": "Không",
+    "ngay": "2022",
+    "tensukien": "APJC NetAcad Riders 2022",
+    "linkbaiviet": "https://cs.lhu.edu.vn/166/40730/APJC-NetAcad-Riders-2022.html",
+    "ketqua": "Giải Ba",
+    "mota": "Sinh viên Khoa Công nghệ Thông tin thi kỹ năng mạng của Cisco cùng hơn 300 thí sinh trong khu vực.",
+    "linkvideo": "",
+    "anh": ""
+   },
+   {
+    "hienthi": "Hiện",
+    "noibat": "Không",
+    "ngay": "2020",
+    "tensukien": "Nhiệt kế thông minh SmartReg chống dịch",
+    "linkbaiviet": "https://lhu.edu.vn/184/36210/Chung-tay-day-lui-dich-cum-Covid19-Truong-Dai-hoc-Lac-Hong-che-tao-Nhiet-ke-thong-minh-SmartReg.html",
+    "ketqua": "",
+    "mota": "Máy đo thân nhiệt không chạm và nhận diện khẩu trang, làm cùng công ty ThoMi.",
+    "linkvideo": "",
+    "anh": "assets/img/smartreg.webp"
+   },
+   {
+    "hienthi": "Hiện",
     "noibat": "Có",
     "ngay": "13/01/2019",
     "tensukien": "Cuộc đua số 2018-2019, cụm miền Nam",
@@ -453,6 +987,17 @@
    {
     "hienthi": "Hiện",
     "noibat": "Không",
+    "ngay": "2018",
+    "tensukien": "Smart Aquaponic hưởng ứng Tháng môi trường",
+    "linkbaiviet": "https://congdoan.lhu.edu.vn/173/32586/To-Cong-doan-Cong-nghe-Thong-tin-ung-dung-CN-40-che-tao-san-pham-huong-ung-Thang-hanh-dong-vi-moi-truong.html",
+    "ketqua": "",
+    "mota": "Hệ thống trồng rau, nuôi cá tự chăm sóc dành cho nhà phố.",
+    "linkvideo": "",
+    "anh": "assets/img/aquaponic.webp"
+   },
+   {
+    "hienthi": "Hiện",
+    "noibat": "Có",
     "ngay": "25/11/2017",
     "tensukien": "Hackathon Bình Dương 2017",
     "linkbaiviet": "https://lhu.edu.vn/184/31724/LHU304-tiep-tuc-tro-tai-cong-nghe-qua-giai-phap-giao-thong-thong-minh.html",
@@ -463,7 +1008,7 @@
    },
    {
     "hienthi": "Hiện",
-    "noibat": "Không",
+    "noibat": "Có",
     "ngay": "01/10/2017",
     "tensukien": "Vietnam IoT Hackathon 2017",
     "linkbaiviet": "https://viettelidc.com.vn/tin-tuc/doi-ipg-doat-giai-vo-dich-vietnam-iot-hackathon-2017",
@@ -477,13 +1022,112 @@
    {
     "hienthi": "Hiện",
     "noibat": "Có",
+    "nam": "2026",
+    "tenduan": "Your Voice",
+    "linhvuc": "AI, Phần mềm",
+    "mota": "Dịch hai chiều giữa ngôn ngữ ký hiệu Việt Nam và tiếng nói, văn bản, giúp người khiếm thính giao tiếp hằng ngày và khi dùng dịch vụ công.",
+    "thanhtich": "Giải Bạc Global Best M-Gov Award 2026, Global Award của Intel 2025",
+    "link": "https://cs.lhu.edu.vn/166/50302/Intel-AI-Global-Impact-Festival.html",
+    "anh": "assets/img/intel-gif.webp"
+   },
+   {
+    "hienthi": "Hiện",
+    "noibat": "Có",
+    "nam": "2026",
+    "tenduan": "Sách điện tử cho người khiếm thị",
+    "linhvuc": "Phần mềm, AI",
+    "mota": "Đội LHU Adley làm sách điện tử để người khiếm thị tự đọc và học dễ hơn.",
+    "thanhtich": "Giải Nhất APEC Innovation toàn quốc 2026",
+    "link": "https://cs.lhu.edu.vn/166/52742/APEC-Innovation.html",
+    "anh": "assets/img/apec-2.webp"
+   },
+   {
+    "hienthi": "Hiện",
+    "noibat": "Có",
+    "nam": "2026",
+    "tenduan": "FishCounting, đếm cá tự động",
+    "linhvuc": "AI, IoT",
+    "mota": "Đếm cá tự động bằng thị giác máy tính và học sâu, phục vụ nuôi trồng thủy sản. Nhóm tác giả: Nguyễn Khắc Hoàng, Nguyễn Trọng Phước, Trương Thúy An, Nguyễn Thành Long, Trần Nhật Khương.",
+    "thanhtich": "Giải Ba Hội thi Sáng tạo kỹ thuật tỉnh Đắk Lắk",
+    "link": "",
+    "anh": "assets/img/fishcounting.webp"
+   },
+   {
+    "hienthi": "Hiện",
+    "noibat": "Có",
+    "nam": "2026",
+    "tenduan": "Video \"Không sao đâu\"",
+    "linhvuc": "Truyền thông",
+    "mota": "Video nhắc người trẻ về an toàn giao thông, do đội truyền thông của Lab thực hiện.",
+    "thanhtich": "Giải Nhất cuộc thi video an toàn giao thông Đồng Nai 2026",
+    "link": "https://www.facebook.com/share/p/1KhKkCYSjh/",
+    "anh": ""
+   },
+   {
+    "hienthi": "Hiện",
+    "noibat": "Có",
     "nam": "2025",
     "tenduan": "Công cụ AI phản hồi nội dung số",
     "linhvuc": "AI, Phần mềm",
     "mota": "Phân tích video và gợi ý chỗ cần sửa, giúp người làm nội dung tiết kiệm thời gian và hạn chế lỗi bản quyền.",
     "thanhtich": "Giải Nhất VietFuture Awards 2025",
     "link": "https://ed.lhu.edu.vn/749/49983/Faculty-of-Information-Technology-Excels-at-VietFuture-Awards-2025.html",
-    "anh": "assets/img/vf25-team.webp"
+    "anh": "assets/img/vf25-san-khau.webp"
+   },
+   {
+    "hienthi": "Hiện",
+    "noibat": "Có",
+    "nam": "2025",
+    "tenduan": "Kỹ thuật và livestream Countdown 2026",
+    "linhvuc": "Truyền thông, Lập trình",
+    "mota": "Hai điểm Long Khánh và Trấn Biên: livestream, lập trình laser mapping và điều khiển drone trong đêm giao thừa.",
+    "thanhtich": "",
+    "link": "https://en-cs.lhu.edu.vn/749/50873/Countdown-Long-Khanh-Tran-Bien-2026-A-Journey-of-Growth-Beyond-the-Textbooks.html",
+    "anh": "assets/img/countdown-quay.webp"
+   },
+   {
+    "hienthi": "Hiện",
+    "noibat": "Không",
+    "nam": "2026",
+    "tenduan": "Video \"Ảo\"",
+    "linhvuc": "Truyền thông",
+    "mota": "Từ bài tập năm nhất của lớp 25MC113 thành phim ngắn dự thi toàn quốc.",
+    "thanhtich": "Giải B cuộc thi Tổ quốc bình yên",
+    "link": "https://lhu.edu.vn/21/54428/Tu-bai-tap-nam-nhat-den-giai-B-toan-quoc-sinh-vien-Truyen-thong-da-phuong-tien-LHU-khang-dinh-nang-luc-thuc-chien.html",
+    "anh": "assets/img/video-ao.webp"
+   },
+   {
+    "hienthi": "Hiện",
+    "noibat": "Không",
+    "nam": "2026",
+    "tenduan": "Lời vàng, Hàng thật",
+    "linhvuc": "Truyền thông",
+    "mota": "Chiến dịch của đội MarMi giúp người mua hàng online nhận ra đánh giá ảo.",
+    "thanhtich": "Giải Khuyến khích toàn quốc",
+    "link": "https://cs.lhu.edu.vn/166/55082/MarMi.html",
+    "anh": "assets/img/marmi.webp"
+   },
+   {
+    "hienthi": "Hiện",
+    "noibat": "Không",
+    "nam": "2026",
+    "tenduan": "Thẻ NFC cho lễ ký kết Báo Tuổi Trẻ",
+    "linhvuc": "Phần mềm, IoT",
+    "mota": "Khách chạm thẻ là mở trang thông tin sự kiện, không cần cài ứng dụng.",
+    "thanhtich": "",
+    "link": "https://cs.lhu.edu.vn/166/53713/Sinh-vien-khoa-CNTT-ung-dung-NFC-trong-su-kien-ky-ket-hop-tac-cung-bao-Tuoi-Tre.html",
+    "anh": "assets/img/mou-tuoi-tre-2.webp"
+   },
+   {
+    "hienthi": "Hiện",
+    "noibat": "Không",
+    "nam": "2025",
+    "tenduan": "Bí mật Tử Cấm Thành",
+    "linhvuc": "Game",
+    "mota": "Trò chơi giải đố lấy cảm hứng từ văn hóa phương Đông, đội LHU Adley thiết kế và lập trình.",
+    "thanhtich": "Giải Đặc biệt Huashang Mini Game Challenge 2025",
+    "link": "https://cs.lhu.edu.vn/166/50094/CNTT-LHU-Toa-Sang-Tren-San-Choi-Quoc-Te.html",
+    "anh": "assets/img/huashang-2.webp"
    },
    {
     "hienthi": "Hiện",
@@ -498,7 +1142,7 @@
    },
    {
     "hienthi": "Hiện",
-    "noibat": "Có",
+    "noibat": "Không",
     "nam": "2024",
     "tenduan": "AI phân loại và định giá kén tằm",
     "linhvuc": "AI, Robot",
@@ -532,6 +1176,17 @@
    {
     "hienthi": "Hiện",
     "noibat": "Không",
+    "nam": "2022",
+    "tenduan": "Thiện Tín",
+    "linhvuc": "Phần mềm",
+    "mota": "Ứng dụng blockchain giúp minh bạch việc thu và trao quỹ học bổng.",
+    "thanhtich": "",
+    "link": "",
+    "anh": "assets/img/thien-tin.webp"
+   },
+   {
+    "hienthi": "Hiện",
+    "noibat": "Không",
     "nam": "2020",
     "tenduan": "Nhiệt kế thông minh SmartReg",
     "linhvuc": "IoT, AI",
@@ -554,13 +1209,13 @@
    {
     "hienthi": "Hiện",
     "noibat": "Không",
-    "nam": "2022",
-    "tenduan": "Thiện Tín",
-    "linhvuc": "Phần mềm",
-    "mota": "Ứng dụng blockchain giúp minh bạch việc thu và trao quỹ học bổng.",
+    "nam": "2018",
+    "tenduan": "Smart Aquaponic",
+    "linhvuc": "IoT",
+    "mota": "Hệ thống trồng rau kết hợp nuôi cá cho nhà phố, tự theo dõi và chăm cây.",
     "thanhtich": "",
-    "link": "",
-    "anh": "assets/img/thien-tin.webp"
+    "link": "https://congdoan.lhu.edu.vn/173/32586/To-Cong-doan-Cong-nghe-Thong-tin-ung-dung-CN-40-che-tao-san-pham-huong-ung-Thang-hanh-dong-vi-moi-truong.html",
+    "anh": "assets/img/aquaponic.webp"
    },
    {
     "hienthi": "Hiện",
@@ -583,125 +1238,354 @@
     "thanhtich": "Giải cao nhất Hackathon Bình Dương",
     "link": "https://lhu.edu.vn/184/31724/LHU304-tiep-tuc-tro-tai-cong-nghe-qua-giai-phap-giao-thong-thong-minh.html",
     "anh": "assets/img/hackathon-binh-duong.webp"
-   },
-   {
-    "hienthi": "Hiện",
-    "noibat": "Không",
-    "nam": "2018",
-    "tenduan": "Smart Aquaponic",
-    "linhvuc": "IoT",
-    "mota": "Hệ thống trồng rau kết hợp nuôi cá cho nhà phố, tự theo dõi và chăm cây.",
-    "thanhtich": "",
-    "link": "https://congdoan.lhu.edu.vn/173/32586/To-Cong-doan-Cong-nghe-Thong-tin-ung-dung-CN-40-che-tao-san-pham-huong-ung-Thang-hanh-dong-vi-moi-truong.html",
-    "anh": "assets/img/aquaponic.webp"
    }
   ],
   "HinhAnh": [
    {
     "hienthi": "Hiện",
-    "co": "Lớn",
+    "album": "Đi đây đi đó",
+    "chuthich": "Đội media ở Phước Hải",
+    "linkanhvideohoacbaiviet": "assets/img/phuoc-hai.webp"
+   },
+   {
+    "hienthi": "Hiện",
+    "album": "Đi đây đi đó",
+    "chuthich": "Team building trên biển Phan Thiết",
+    "linkanhvideohoacbaiviet": "assets/img/phan-thiet.webp"
+   },
+   {
+    "hienthi": "Hiện",
+    "album": "Đi đây đi đó",
+    "chuthich": "Cả nhóm ở Phước Hải",
+    "linkanhvideohoacbaiviet": "assets/img/phuoc-hai-3.webp"
+   },
+   {
+    "hienthi": "Hiện",
+    "album": "Đi đây đi đó",
+    "chuthich": "Phan Thiết, tháng 7/2024",
+    "linkanhvideohoacbaiviet": "assets/img/phan-thiet-3.webp"
+   },
+   {
+    "hienthi": "Hiện",
+    "album": "Đi đây đi đó",
+    "chuthich": "Trước Bưu điện TP. Hồ Chí Minh",
+    "linkanhvideohoacbaiviet": "assets/img/lam-bao.webp"
+   },
+   {
+    "hienthi": "Hiện",
+    "album": "Đi đây đi đó",
+    "chuthich": "Nhận khiên sau trò chơi lớn",
+    "linkanhvideohoacbaiviet": "assets/img/phan-thiet-2.webp"
+   },
+   {
+    "hienthi": "Hiện",
+    "album": "Đi đây đi đó",
+    "chuthich": "Cả đoàn đến Bikini Beach, Phan Thiết",
+    "linkanhvideohoacbaiviet": "assets/img/phan-thiet-4.webp"
+   },
+   {
+    "hienthi": "Hiện",
+    "album": "Đi đây đi đó",
+    "chuthich": "Bữa tối ở Phước Hải",
+    "linkanhvideohoacbaiviet": "assets/img/phuoc-hai-2.webp"
+   },
+   {
+    "hienthi": "Hiện",
+    "album": "Đi đây đi đó",
+    "chuthich": "Đi xem diễu binh 30/4",
+    "linkanhvideohoacbaiviet": "assets/img/dieu-binh.webp"
+   },
+   {
+    "hienthi": "Hiện",
+    "album": "Đi đây đi đó",
+    "chuthich": "Chụp ảnh bên sông Đồng Nai",
+    "linkanhvideohoacbaiviet": "assets/img/chua-ong.webp"
+   },
+   {
+    "hienthi": "Hiện",
+    "album": "Đi đây đi đó",
+    "chuthich": "Chuyến nhận giải ở Phú Yên",
+    "linkanhvideohoacbaiviet": "assets/img/fishcounting.webp"
+   },
+   {
+    "hienthi": "Hiện",
+    "album": "Đi đây đi đó",
+    "chuthich": "Một ngày làm báo cùng Tuổi Trẻ",
+    "linkanhvideohoacbaiviet": "assets/img/lam-bao-2.webp"
+   },
+   {
+    "hienthi": "Hiện",
+    "album": "Tiệc và ngày lễ",
+    "chuthich": "Tiệc cuối năm của câu lạc bộ",
+    "linkanhvideohoacbaiviet": "assets/img/party.webp"
+   },
+   {
+    "hienthi": "Hiện",
+    "album": "Tiệc và ngày lễ",
+    "chuthich": "Giáng sinh 2025",
+    "linkanhvideohoacbaiviet": "assets/img/giang-sinh.webp"
+   },
+   {
+    "hienthi": "Hiện",
+    "album": "Tiệc và ngày lễ",
+    "chuthich": "Party CLB 2024",
+    "linkanhvideohoacbaiviet": "assets/img/party-24.webp"
+   },
+   {
+    "hienthi": "Hiện",
+    "album": "Tiệc và ngày lễ",
+    "chuthich": "Nâng ly nào",
+    "linkanhvideohoacbaiviet": "assets/img/party-2.webp"
+   },
+   {
+    "hienthi": "Hiện",
+    "album": "Tiệc và ngày lễ",
+    "chuthich": "Bàn quà Giáng sinh",
+    "linkanhvideohoacbaiviet": "assets/img/giang-sinh-2.webp"
+   },
+   {
+    "hienthi": "Hiện",
+    "album": "Tiệc và ngày lễ",
+    "chuthich": "Một bàn của Party 2024",
+    "linkanhvideohoacbaiviet": "assets/img/party-24-2.webp"
+   },
+   {
+    "hienthi": "Hiện",
+    "album": "Tiệc và ngày lễ",
+    "chuthich": "The FIT Cooking Challenge",
+    "linkanhvideohoacbaiviet": "assets/img/nau-an.webp"
+   },
+   {
+    "hienthi": "Hiện",
+    "album": "Tiệc và ngày lễ",
+    "chuthich": "Year End Party, ngày đầu năm 2025",
+    "linkanhvideohoacbaiviet": "assets/img/tiec-cuoi-nam-25-2.webp"
+   },
+   {
+    "hienthi": "Hiện",
+    "album": "Tiệc và ngày lễ",
+    "chuthich": "Cuộc thi nấu ăn của Khoa",
+    "linkanhvideohoacbaiviet": "assets/img/nau-an-2.webp"
+   },
+   {
+    "hienthi": "Hiện",
+    "album": "Tiệc và ngày lễ",
+    "chuthich": "Liên hoan 2022 ngay tại phòng học",
+    "linkanhvideohoacbaiviet": "assets/img/lien-hoan-22.webp"
+   },
+   {
+    "hienthi": "Hiện",
+    "album": "Tiệc và ngày lễ",
+    "chuthich": "Giáng sinh 2022",
+    "linkanhvideohoacbaiviet": "assets/img/lien-hoan-22-2.webp"
+   },
+   {
+    "hienthi": "Hiện",
+    "album": "Thể thao, tình nguyện",
+    "chuthich": "Đá bóng cùng cả Khoa",
+    "linkanhvideohoacbaiviet": "assets/img/da-banh.webp"
+   },
+   {
+    "hienthi": "Hiện",
+    "album": "Thể thao, tình nguyện",
+    "chuthich": "Cú sút quyết định",
+    "linkanhvideohoacbaiviet": "assets/img/da-banh-2.webp"
+   },
+   {
+    "hienthi": "Hiện",
+    "album": "Thể thao, tình nguyện",
+    "chuthich": "Gian hàng Student Fest 2024",
+    "linkanhvideohoacbaiviet": "assets/img/student-fest.webp"
+   },
+   {
+    "hienthi": "Hiện",
+    "album": "Thể thao, tình nguyện",
+    "chuthich": "Mùa hè xanh 2024",
+    "linkanhvideohoacbaiviet": "assets/img/mua-he-xanh.webp"
+   },
+   {
+    "hienthi": "Hiện",
+    "album": "Thể thao, tình nguyện",
+    "chuthich": "Trại thanh niên số 2026",
+    "linkanhvideohoacbaiviet": "assets/img/trai-thanh-nien.webp"
+   },
+   {
+    "hienthi": "Hiện",
+    "album": "Thể thao, tình nguyện",
+    "chuthich": "Chuyến xe về Tết 2025",
+    "linkanhvideohoacbaiviet": "assets/img/chuyen-xe-25.webp"
+   },
+   {
+    "hienthi": "Hiện",
+    "album": "Thể thao, tình nguyện",
+    "chuthich": "Đón tân sinh viên ở Student Fest",
+    "linkanhvideohoacbaiviet": "assets/img/fest.webp"
+   },
+   {
+    "hienthi": "Hiện",
+    "album": "Thể thao, tình nguyện",
+    "chuthich": "Tặng máy tính, sách và bản đồ",
+    "linkanhvideohoacbaiviet": "assets/img/mua-he-xanh-2.webp"
+   },
+   {
+    "hienthi": "Hiện",
+    "album": "Hậu trường truyền thông",
+    "chuthich": "Ê-kíp Countdown 2026",
+    "linkanhvideohoacbaiviet": "assets/img/countdown-doi.webp"
+   },
+   {
+    "hienthi": "Hiện",
+    "album": "Hậu trường truyền thông",
+    "chuthich": "Đứng máy đêm Countdown",
+    "linkanhvideohoacbaiviet": "assets/img/countdown-quay.webp"
+   },
+   {
+    "hienthi": "Hiện",
+    "album": "Hậu trường truyền thông",
+    "chuthich": "Tập đứng máy livestream",
+    "linkanhvideohoacbaiviet": "assets/img/livestream-ws-2.webp"
+   },
+   {
+    "hienthi": "Hiện",
+    "album": "Hậu trường truyền thông",
+    "chuthich": "Chụp trong Chùa Ông",
+    "linkanhvideohoacbaiviet": "assets/img/chua-ong-2.webp"
+   },
+   {
+    "hienthi": "Hiện",
+    "album": "Hậu trường truyền thông",
+    "chuthich": "Thử máy Canon mới",
+    "linkanhvideohoacbaiviet": "assets/img/unbox-canon-2.webp"
+   },
+   {
+    "hienthi": "Hiện",
+    "album": "Hậu trường truyền thông",
+    "chuthich": "Bàn điều khiển livestream",
+    "linkanhvideohoacbaiviet": "assets/img/ao-dai-live-2.webp"
+   },
+   {
+    "hienthi": "Hiện",
+    "album": "Hậu trường truyền thông",
+    "chuthich": "Lớp chụp ảnh tháng 11/2025",
+    "linkanhvideohoacbaiviet": "assets/img/lop-anh.webp"
+   },
+   {
+    "hienthi": "Hiện",
+    "album": "Hậu trường truyền thông",
+    "chuthich": "Phòng thu giải đề ở B304",
+    "linkanhvideohoacbaiviet": "assets/img/giai-de-2.webp"
+   },
+   {
+    "hienthi": "Hiện",
+    "album": "Hậu trường truyền thông",
+    "chuthich": "Tập bay drone FPV",
+    "linkanhvideohoacbaiviet": "assets/img/fpv-2.webp"
+   },
+   {
+    "hienthi": "Hiện",
+    "album": "Hậu trường truyền thông",
+    "chuthich": "Kiểm tra tín hiệu trước giờ lên sóng",
+    "linkanhvideohoacbaiviet": "assets/img/countdown-ban.webp"
+   },
+   {
+    "hienthi": "Hiện",
+    "album": "Hậu trường truyền thông",
+    "chuthich": "Thực hành ánh sáng",
+    "linkanhvideohoacbaiviet": "assets/img/lens-anh-sang.webp"
+   },
+   {
+    "hienthi": "Hiện",
+    "album": "Hậu trường truyền thông",
+    "chuthich": "Truyền hình ghi hình tại Lab",
+    "linkanhvideohoacbaiviet": "assets/img/truyen-hinh-2.webp"
+   },
+   {
+    "hienthi": "Hiện",
+    "album": "Ở phòng Lab",
+    "chuthich": "Cả nhóm cùng robot Cruzr",
+    "linkanhvideohoacbaiviet": "assets/img/vtv-lab.webp"
+   },
+   {
+    "hienthi": "Hiện",
+    "album": "Ở phòng Lab",
     "chuthich": "Robot Cruzr trong phòng B304",
     "linkanhvideohoacbaiviet": "assets/img/lab-robot.webp"
    },
    {
     "hienthi": "Hiện",
-    "co": "Thường",
-    "chuthich": "Cùng gỡ lỗi trên một màn hình",
-    "linkanhvideohoacbaiviet": "assets/img/ai-duo.webp"
+    "album": "Ở phòng Lab",
+    "chuthich": "Một buổi làm việc bình thường",
+    "linkanhvideohoacbaiviet": "assets/img/vtv-lab-4.webp"
    },
    {
     "hienthi": "Hiện",
-    "co": "Cao",
+    "album": "Ở phòng Lab",
+    "chuthich": "Thành viên Lab ở phòng B304",
+    "linkanhvideohoacbaiviet": "assets/img/truyen-hinh.webp"
+   },
+   {
+    "hienthi": "Hiện",
+    "album": "Ở phòng Lab",
+    "chuthich": "Trực livestream giải đề",
+    "linkanhvideohoacbaiviet": "assets/img/giai-de.webp"
+   },
+   {
+    "hienthi": "Hiện",
+    "album": "Ở phòng Lab",
     "chuthich": "Buổi hướng dẫn nhóm",
     "linkanhvideohoacbaiviet": "assets/img/lab-mentor.webp"
    },
    {
     "hienthi": "Hiện",
-    "co": "Thường",
-    "chuthich": "Viết chương trình cho robot",
-    "linkanhvideohoacbaiviet": "assets/img/ai-code.webp"
+    "album": "Ở phòng Lab",
+    "chuthich": "Đón khách tham quan",
+    "linkanhvideohoacbaiviet": "assets/img/nhom-lab.webp"
    },
    {
     "hienthi": "Hiện",
-    "co": "Rộng",
-    "chuthich": "CLB Chill",
-    "linkanhvideohoacbaiviet": "https://www.facebook.com/watch/?v=883433936413640"
+    "album": "Ở phòng Lab",
+    "chuthich": "Ghi hình cùng robot Cruzr",
+    "linkanhvideohoacbaiviet": "assets/img/vtv-lab-3.webp"
    },
    {
     "hienthi": "Hiện",
-    "co": "Thường",
-    "chuthich": "Truyền hình đến ghi hình tại Lab",
-    "linkanhvideohoacbaiviet": "assets/img/vtv-2.webp"
-   },
-   {
-    "hienthi": "Hiện",
-    "co": "Thường",
-    "chuthich": "Khách xem robot Yanshee biểu diễn",
-    "linkanhvideohoacbaiviet": "assets/img/tw-robot.webp"
-   },
-   {
-    "hienthi": "Hiện",
-    "co": "Lớn",
-    "chuthich": "Giao lưu với khách quốc tế, tháng 7/2024",
-    "linkanhvideohoacbaiviet": "assets/img/us-guest.webp"
-   },
-   {
-    "hienthi": "Hiện",
-    "co": "Thường",
-    "chuthich": "Áo \"Learn AI\" của thành viên",
-    "linkanhvideohoacbaiviet": "assets/img/lab-learnai.webp"
-   },
-   {
-    "hienthi": "Hiện",
-    "co": "Thường",
-    "chuthich": "Hỏi đáp trong buổi tổng kết 2024",
-    "linkanhvideohoacbaiviet": "assets/img/tk-5.webp"
-   },
-   {
-    "hienthi": "Hiện",
-    "co": "Rộng",
-    "chuthich": "Học, làm việc và trải nghiệm hết mình",
-    "linkanhvideohoacbaiviet": "https://www.facebook.com/watch/?v=2005271119806409"
-   },
-   {
-    "hienthi": "Hiện",
-    "co": "Rộng",
-    "chuthich": "Tổng kết hoạt động T&A Lab 2024",
-    "linkanhvideohoacbaiviet": "assets/img/tk-2.webp"
-   },
-   {
-    "hienthi": "Hiện",
-    "co": "Thường",
-    "chuthich": "Trao giấy khen cho thành viên",
-    "linkanhvideohoacbaiviet": "assets/img/tk-4.webp"
-   },
-   {
-    "hienthi": "Hiện",
-    "co": "Thường",
+    "album": "Ở phòng Lab",
     "chuthich": "Robot Yanshee chống đẩy",
     "linkanhvideohoacbaiviet": "assets/img/yanshee.webp"
    },
    {
     "hienthi": "Hiện",
-    "co": "Lớn",
-    "chuthich": "Đội robot trước cổng LHU",
-    "linkanhvideohoacbaiviet": "assets/img/robot-lhu.webp"
+    "album": "Ở phòng Lab",
+    "chuthich": "Áo \"Learn AI\" của thành viên",
+    "linkanhvideohoacbaiviet": "assets/img/lab-learnai.webp"
    },
    {
     "hienthi": "Hiện",
-    "co": "Rộng",
-    "chuthich": "Một buổi làm việc ở Lab",
-    "linkanhvideohoacbaiviet": "assets/img/lab-toan-canh.webp"
+    "album": "Ở phòng Lab",
+    "chuthich": "Hỏi đáp trong buổi tổng kết 2024",
+    "linkanhvideohoacbaiviet": "assets/img/tk-5.webp"
    },
    {
     "hienthi": "Hiện",
-    "co": "Thường",
-    "chuthich": "Gian hàng Student Fest 2024",
-    "linkanhvideohoacbaiviet": "assets/img/fest.webp"
+    "album": "Video",
+    "chuthich": "CLB Chill",
+    "linkanhvideohoacbaiviet": "https://www.facebook.com/watch/?v=883433936413640"
    },
    {
     "hienthi": "Hiện",
-    "co": "Thường",
+    "album": "Video",
+    "chuthich": "Học, làm việc và trải nghiệm hết mình",
+    "linkanhvideohoacbaiviet": "https://www.facebook.com/watch/?v=2005271119806409"
+   },
+   {
+    "hienthi": "Hiện",
+    "album": "Video",
+    "chuthich": "Workshop video và livestream cùng Canon",
+    "linkanhvideohoacbaiviet": "https://www.facebook.com/reel/1617762956322112/"
+   },
+   {
+    "hienthi": "Hiện",
+    "album": "Video",
     "chuthich": "Robot Yanshee",
     "linkanhvideohoacbaiviet": "https://www.facebook.com/watch/?v=606344944817405"
    }
@@ -715,9 +1599,27 @@
    },
    {
     "hienthi": "Hiện",
+    "tendonvi": "Đại học bang Arizona (ASU)",
+    "logo": "assets/partners/asu.webp",
+    "website": "https://www.asu.edu"
+   },
+   {
+    "hienthi": "Hiện",
     "tendonvi": "IPPG",
     "logo": "assets/partners/ippg.webp",
     "website": ""
+   },
+   {
+    "hienthi": "Hiện",
+    "tendonvi": "Báo Tuổi Trẻ",
+    "logo": "assets/partners/bao-tuoi-tre.svg",
+    "website": "https://tuoitre.vn"
+   },
+   {
+    "hienthi": "Hiện",
+    "tendonvi": "Canon",
+    "logo": "assets/partners/canon.svg",
+    "website": "https://vn.canon"
    },
    {
     "hienthi": "Hiện",
@@ -727,15 +1629,33 @@
    },
    {
     "hienthi": "Hiện",
+    "tendonvi": "UBTECH",
+    "logo": "assets/partners/ubtech.svg",
+    "website": "https://www.ubtrobot.com"
+   },
+   {
+    "hienthi": "Hiện",
     "tendonvi": "ThoMi",
     "logo": "assets/partners/thomi.webp",
     "website": ""
    },
    {
     "hienthi": "Hiện",
+    "tendonvi": "VNPT",
+    "logo": "assets/partners/vnpt.webp",
+    "website": "https://vnpt.com.vn"
+   },
+   {
+    "hienthi": "Hiện",
     "tendonvi": "Học viện King Sejong Biên Hòa",
     "logo": "assets/partners/king-sejong.webp",
     "website": ""
+   },
+   {
+    "hienthi": "Hiện",
+    "tendonvi": "CT Group",
+    "logo": "assets/partners/ct-group.webp",
+    "website": "https://ctgrouphitech.com"
    },
    {
     "hienthi": "Hiện",
@@ -751,6 +1671,12 @@
    },
    {
     "hienthi": "Hiện",
+    "tendonvi": "Trường Đại học Văn Lang",
+    "logo": "assets/partners/dai-hoc-van-lang.svg",
+    "website": "https://www.vlu.edu.vn"
+   },
+   {
+    "hienthi": "Hiện",
     "tendonvi": "The Manacos",
     "logo": "assets/partners/the-manacos.webp",
     "website": ""
@@ -759,6 +1685,12 @@
     "hienthi": "Hiện",
     "tendonvi": "Bưởi Lê Mai",
     "logo": "assets/partners/buoi-le-mai.webp",
+    "website": ""
+   },
+   {
+    "hienthi": "Hiện",
+    "tendonvi": "161 Event Agency",
+    "logo": "",
     "website": ""
    }
   ],
@@ -789,22 +1721,22 @@
    {
     "hienthi": "Hiện",
     "cauhoi": "Ai tham gia được?",
-    "traloi": "Tân sinh viên, sinh viên đang học và cựu sinh viên đều tham gia được. Bạn điền form Đăng ký tham gia ở cuối trang nhé."
+    "traloi": "Tân sinh viên, sinh viên đang học và cựu sinh viên đều tham gia được. Bạn chưa biết gì cũng không sao, vào Lab rồi học dần."
    },
    {
     "hienthi": "Hiện",
     "cauhoi": "Lab có những nhóm nào?",
-    "traloi": "Lab có 5 nhóm: AI và Robotics, IoT, In 3D, Lập trình và Truyền thông. Bạn chọn một hoặc nhiều nhóm khi đăng ký."
+    "traloi": "Lab có 4 nhóm: AI và Robotics, IoT và In 3D, Lập trình, Truyền thông. Bạn chọn được nhiều việc mình thích khi đăng ký."
    },
    {
     "hienthi": "Hiện",
     "cauhoi": "Phòng Lab ở đâu?",
-    "traloi": "Phòng B304, Trường Đại học Lạc Hồng, số 10 Huỳnh Văn Nghệ, phường Trấn Biên, Đồng Nai. Phần Liên hệ có nút Chỉ đường."
+    "traloi": "Phòng B304, Trường Đại học Lạc Hồng, số 10 Huỳnh Văn Nghệ, phường Trấn Biên, Đồng Nai. Phần Liên hệ có nút mở Google Maps."
    },
    {
     "hienthi": "Hiện",
-    "cauhoi": "Doanh nghiệp muốn hợp tác",
-    "traloi": "Anh chị nhắn Zalo hoặc gọi 094 673 41 11, nêu ngắn gọn bài toán cần làm. Lab sẽ phản hồi sớm."
+    "cauhoi": "Doanh nghiệp muốn hợp tác thì làm sao?",
+    "traloi": "Anh chị nhắn Zalo hoặc gọi 094 673 41 11 và nói ngắn gọn việc cần làm. Lab sẽ phản hồi sớm."
    }
   ],
   "Nhac": [
@@ -828,6 +1760,272 @@
     "tacgia": "Kevin MacLeod",
     "linknhac": "assets/music/cloud-dancer.mp3",
     "giayphep": "Giấy phép Creative Commons BY 4.0, nguồn incompetech.com"
+   }
+  ],
+  "DiaDiem": [
+   {
+    "hienthi": "Hiện",
+    "tendiadiem": "Phú Yên",
+    "toado": "13.0955, 109.3209",
+    "mota": "Chuyến đi nhận Giải Ba sáng tạo kỹ thuật, tháng 5/2026.",
+    "anh": "assets/img/fishcounting.webp",
+    "link": ""
+   },
+   {
+    "hienthi": "Hiện",
+    "tendiadiem": "Đà Lạt",
+    "toado": "11.9404, 108.4583",
+    "mota": "",
+    "anh": "",
+    "link": ""
+   },
+   {
+    "hienthi": "Hiện",
+    "tendiadiem": "Phan Thiết",
+    "toado": "10.9289, 108.1021",
+    "mota": "Quay kỷ yếu và team building khóa 20, tháng 7/2024.",
+    "anh": "assets/img/phan-thiet.webp, assets/img/phan-thiet-3.webp, assets/img/phan-thiet-4.webp",
+    "link": ""
+   },
+   {
+    "hienthi": "Hiện",
+    "tendiadiem": "Bình Thuận",
+    "toado": "11.2200, 108.6800",
+    "mota": "",
+    "anh": "",
+    "link": ""
+   },
+   {
+    "hienthi": "Hiện",
+    "tendiadiem": "Cần Thơ",
+    "toado": "10.0452, 105.7469",
+    "mota": "",
+    "anh": "",
+    "link": ""
+   },
+   {
+    "hienthi": "Hiện",
+    "tendiadiem": "Châu Đốc",
+    "toado": "10.7011, 105.1119",
+    "mota": "",
+    "anh": "",
+    "link": ""
+   },
+   {
+    "hienthi": "Hiện",
+    "tendiadiem": "An Giang",
+    "toado": "10.3864, 105.4352",
+    "mota": "",
+    "anh": "",
+    "link": ""
+   },
+   {
+    "hienthi": "Hiện",
+    "tendiadiem": "Cà Mau",
+    "toado": "9.1769, 105.1524",
+    "mota": "",
+    "anh": "",
+    "link": ""
+   },
+   {
+    "hienthi": "Hiện",
+    "tendiadiem": "Đảo Ó, Trị An",
+    "toado": "11.1190, 107.0210",
+    "mota": "",
+    "anh": "",
+    "link": ""
+   },
+   {
+    "hienthi": "Hiện",
+    "tendiadiem": "Vũng Tàu, Phước Hải",
+    "toado": "10.3850, 107.1900",
+    "mota": "Chuyến đi của đội media ở Phước Hải.",
+    "anh": "assets/img/phuoc-hai.webp, assets/img/phuoc-hai-2.webp, assets/img/phuoc-hai-3.webp",
+    "link": ""
+   },
+   {
+    "hienthi": "Hiện",
+    "tendiadiem": "Bảo Lộc",
+    "toado": "11.5480, 107.8077",
+    "mota": "",
+    "anh": "",
+    "link": ""
+   },
+   {
+    "hienthi": "Hiện",
+    "tendiadiem": "Tây Ninh",
+    "toado": "11.3100, 106.0983",
+    "mota": "",
+    "anh": "",
+    "link": ""
+   },
+   {
+    "hienthi": "Hiện",
+    "tendiadiem": "Bình Phước",
+    "toado": "11.5349, 106.8832",
+    "mota": "Mang robot đến Không gian đổi mới sáng tạo, tháng 10/2026.",
+    "anh": "assets/img/binh-phuoc-3.webp",
+    "link": ""
+   },
+   {
+    "hienthi": "Hiện",
+    "tendiadiem": "TP. Hồ Chí Minh",
+    "toado": "10.7769, 106.7009",
+    "mota": "Ngày thực tế làm báo cùng Tuổi Trẻ, tháng 9/2026.",
+    "anh": "assets/img/lam-bao.webp, assets/img/lam-bao-2.webp",
+    "link": ""
+   }
+  ],
+  "GoiY": [
+   {
+    "hienthi": "Hiện",
+    "nhom": "AI, robot và drone",
+    "goiy": "Lập trình robot biểu diễn"
+   },
+   {
+    "hienthi": "Hiện",
+    "nhom": "AI, robot và drone",
+    "goiy": "Dạy máy nhận diện hình ảnh"
+   },
+   {
+    "hienthi": "Hiện",
+    "nhom": "AI, robot và drone",
+    "goiy": "Làm trợ lý AI và chatbot"
+   },
+   {
+    "hienthi": "Hiện",
+    "nhom": "AI, robot và drone",
+    "goiy": "Xe tự hành"
+   },
+   {
+    "hienthi": "Hiện",
+    "nhom": "AI, robot và drone",
+    "goiy": "Bay drone"
+   },
+   {
+    "hienthi": "Hiện",
+    "nhom": "Phần cứng và in 3D",
+    "goiy": "Nhà thông minh"
+   },
+   {
+    "hienthi": "Hiện",
+    "nhom": "Phần cứng và in 3D",
+    "goiy": "Cảm biến và mạch điện"
+   },
+   {
+    "hienthi": "Hiện",
+    "nhom": "Phần cứng và in 3D",
+    "goiy": "Nông nghiệp thông minh"
+   },
+   {
+    "hienthi": "Hiện",
+    "nhom": "Phần cứng và in 3D",
+    "goiy": "Vẽ mô hình 3D"
+   },
+   {
+    "hienthi": "Hiện",
+    "nhom": "Phần cứng và in 3D",
+    "goiy": "In 3D"
+   },
+   {
+    "hienthi": "Hiện",
+    "nhom": "Phần mềm",
+    "goiy": "Làm web"
+   },
+   {
+    "hienthi": "Hiện",
+    "nhom": "Phần mềm",
+    "goiy": "Làm ứng dụng điện thoại"
+   },
+   {
+    "hienthi": "Hiện",
+    "nhom": "Phần mềm",
+    "goiy": "Làm game"
+   },
+   {
+    "hienthi": "Hiện",
+    "nhom": "Phần mềm",
+    "goiy": "Phân tích dữ liệu"
+   },
+   {
+    "hienthi": "Hiện",
+    "nhom": "Phần mềm",
+    "goiy": "An toàn thông tin"
+   },
+   {
+    "hienthi": "Hiện",
+    "nhom": "Truyền thông",
+    "goiy": "Quay phim"
+   },
+   {
+    "hienthi": "Hiện",
+    "nhom": "Truyền thông",
+    "goiy": "Chụp ảnh"
+   },
+   {
+    "hienthi": "Hiện",
+    "nhom": "Truyền thông",
+    "goiy": "Dựng video"
+   },
+   {
+    "hienthi": "Hiện",
+    "nhom": "Truyền thông",
+    "goiy": "Livestream"
+   },
+   {
+    "hienthi": "Hiện",
+    "nhom": "Truyền thông",
+    "goiy": "Thiết kế poster"
+   },
+   {
+    "hienthi": "Hiện",
+    "nhom": "Truyền thông",
+    "goiy": "Viết bài"
+   },
+   {
+    "hienthi": "Hiện",
+    "nhom": "Truyền thông",
+    "goiy": "Dẫn chương trình"
+   },
+   {
+    "hienthi": "Hiện",
+    "nhom": "Truyền thông",
+    "goiy": "Xây kênh TikTok"
+   },
+   {
+    "hienthi": "Hiện",
+    "nhom": "Trải nghiệm",
+    "goiy": "Thi hackathon"
+   },
+   {
+    "hienthi": "Hiện",
+    "nhom": "Trải nghiệm",
+    "goiy": "Tổ chức sự kiện"
+   },
+   {
+    "hienthi": "Hiện",
+    "nhom": "Trải nghiệm",
+    "goiy": "Dạy AI cho học sinh"
+   },
+   {
+    "hienthi": "Hiện",
+    "nhom": "Trải nghiệm",
+    "goiy": "Đi tình nguyện"
+   },
+   {
+    "hienthi": "Hiện",
+    "nhom": "Trải nghiệm",
+    "goiy": "Khởi nghiệp"
+   },
+   {
+    "hienthi": "Hiện",
+    "nhom": "Trải nghiệm",
+    "goiy": "Đi quay ngoại cảnh"
+   },
+   {
+    "hienthi": "Hiện",
+    "nhom": "Còn phân vân",
+    "goiy": "Chưa rõ, muốn thử trước"
    }
   ]
  }

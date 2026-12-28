@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>T&amp;A Lab | CLB Công nghệ và Ứng dụng, Đại học Lạc Hồng</title>
 <meta name="description" content="T&A Lab là câu lạc bộ công nghệ của Khoa Công nghệ Thông tin, Trường Đại học Lạc Hồng. Sinh viên học AI, robot, IoT, in 3D và lập trình qua dự án thật.">
-<meta name="theme-color" content="#FFC90C">
+<meta name="theme-color" content="#DCE9FD">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="vi_VN">
 <meta property="og:title" content="T&A Lab | CLB Công nghệ và Ứng dụng">
@@ -25,7 +25,7 @@ if(!t)t=matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';d.datas
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=MuseoModerno:wght@600;700;800&display=swap">
 <link rel="stylesheet" href="styles.css">
 <link rel="preload" as="fetch" href="data/site.json" crossorigin>
-<link rel="preload" as="image" href="assets/img/robot-cruzr.webp" imagesrcset="assets/img/robot-cruzr-520.webp 520w, assets/img/robot-cruzr.webp 930w" imagesizes="(max-width:760px) 62vw, 460px">
+<link rel="preload" as="image" href="assets/img/robot-cruzr.webp" imagesrcset="assets/img/robot-cruzr-520.webp 440w, assets/img/robot-cruzr.webp 700w" imagesizes="(max-width:760px) 54vw, 400px">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -50,6 +50,14 @@ if(!t)t=matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';d.datas
     <g id="i-music"><path d="M9 18V6l10-2v12"/><circle cx="6.500" cy="18" r="2.500"/><circle cx="16.500" cy="16" r="2.500"/></g>
     <g id="i-cam"><path d="M4 8h3.200l1.500-2.500h6.600L16.800 8H20v11H4Z"/><circle cx="12" cy="13.200" r="3.300"/></g>
     <g id="i-team"><circle cx="9" cy="8.500" r="3.200"/><path d="M3.500 19c.4-3.600 2.600-5.400 5.500-5.400s5.100 1.800 5.500 5.400M15.500 5.700a3 3 0 0 1 0 5.600M17 14.200c2 .5 3.200 2.100 3.500 4.800"/></g>
+    <g id="i-cup"><path d="M7.500 4h9v5.500a4.500 4.500 0 0 1-9 0ZM7.500 5.500H4.300v1.300A3.300 3.300 0 0 0 7.600 10M16.500 5.500h3.200v1.300a3.300 3.300 0 0 1-3.300 3.200M12 14v3.200M8.200 20h7.600M9.500 20c0-1.700 1-2.800 2.500-2.800s2.500 1.100 2.500 2.800"/></g>
+    <g id="i-chat"><path d="M12 4.500c5 0 8.500 3.100 8.500 7.200s-3.500 7.200-8.500 7.200c-1 0-2-.1-2.900-.4L5 20.200l.9-3.500c-1.500-1.300-2.400-3-2.400-5 0-4.100 3.500-7.200 8.500-7.200Z"/><path d="M8.700 11.700h.01M12 11.700h.01M15.300 11.700h.01"/></g>
+    <g id="i-pen"><path d="M4.500 19.500l.8-4L16 4.800a1.900 1.900 0 0 1 2.700 0l.5.5a1.900 1.900 0 0 1 0 2.700L8.500 18.700ZM14.300 6.500l3.200 3.200"/></g>
+    <g id="i-join"><circle cx="10" cy="8" r="3.500"/><path d="M3.800 19.500c.4-3.900 2.800-6 6.200-6 1.300 0 2.400.3 3.400.8M18 14v6M15 17h6"/></g>
+    <g id="i-down"><path d="M6 9.500l6 6 6-6"/></g>
+    <g id="i-yt"><rect x="3" y="6" width="18" height="12.500" rx="3.500"/><path d="M10.300 9.500v5.500l4.500-2.750Z" fill="currentColor"/></g>
+    <g id="i-ig"><rect x="4" y="4" width="16" height="16" rx="4.500"/><circle cx="12" cy="12" r="3.700"/><path d="M16.400 7.600h.01"/></g>
+    <g id="i-tt"><path d="M13.500 4v10.800a3.400 3.400 0 1 1-3.400-3.400M13.500 4c.3 2.700 2 4.500 4.800 4.700"/></g>
   </defs>
 </svg>
 
@@ -67,7 +75,12 @@ if(!t)t=matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';d.datas
     <a class="btn nav-cta" href="#dang-ky">Đăng ký tham gia</a>
   </nav>
   <div class="tools">
-    <button class="ib music" id="music" type="button" aria-pressed="false" aria-label="Bật nhạc nền"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-music"/></svg><span class="eq" aria-hidden="true"><b></b><b></b><b></b><b></b></span></button>
+    <button class="ib music" id="music" type="button" aria-pressed="false" aria-label="Bật nhạc nền">
+      <span class="ring" aria-hidden="true"></span>
+      <span class="fa fa-note" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24"><use href="#i-music"/></svg></span>
+      <span class="fa fa-play" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24"><use href="#i-play"/></svg></span>
+      <span class="fa fa-eq" aria-hidden="true"><b></b><b></b><b></b><b></b></span>
+    </button>
     <button class="switch" id="den" type="button" role="switch" aria-checked="false" aria-label="Chế độ ban đêm">
       <span class="knob"><svg class="ic sun" viewBox="0 0 24 24"><use href="#i-sun"/></svg><svg class="ic moon" viewBox="0 0 24 24"><use href="#i-moon"/></svg></span>
     </button>
@@ -85,14 +98,14 @@ if(!t)t=matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';d.datas
       <h1 data-cfg="tieu_de">Câu lạc bộ Công nghệ và Ứng dụng</h1>
       <p class="lead" data-cfg="mo_ta_ngan">T&amp;A Lab của Khoa Công nghệ Thông tin, Đại học Lạc Hồng. Ở đây sinh viên học AI, robot, IoT, in 3D và lập trình bằng cách làm ra sản phẩm thật.</p>
       <p class="cta"><a class="btn" href="#dang-ky" data-cfg="nut_chinh">Đăng ký tham gia</a><a class="btn ghost" href="#du-an" data-cfg="nut_phu">Xem dự án</a></p>
-      <p class="proof" data-cfg="dong_thanh_tich">Giải Nhất VietFuture Awards 2024 và 2025. Vô địch Vietnam IoT Hackathon 2017.</p>
+      <div class="proof" id="proof"><span class="cup" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24"><use href="#i-cup"/></svg></span><ul id="awards"><li class="on">Giải Nhất VietFuture Awards 2025</li></ul></div>
     </div>
     <div class="robot" id="robot">
-      <img src="assets/img/robot-cruzr.webp" srcset="assets/img/robot-cruzr-520.webp 520w, assets/img/robot-cruzr.webp 930w" sizes="(max-width:760px) 62vw, 460px" width="930" height="1386" alt="Robot Cruzr trong phòng Lab" fetchpriority="high">
-      <svg class="face" viewBox="0 0 930 1386" aria-hidden="true">
-        <ellipse cx="487" cy="254" rx="154" ry="149" fill="#0A1020" transform="rotate(-4 487 254)"/>
-        <g class="eyes" id="eyes"><rect x="404" y="196" width="46" height="82" rx="23"/><rect x="524" y="196" width="46" height="82" rx="23"/></g>
-        <path class="smile" d="M455 318q32 26 64 0" />
+      <img src="assets/img/robot-cruzr.webp" srcset="assets/img/robot-cruzr-520.webp 440w, assets/img/robot-cruzr.webp 700w" sizes="(max-width:760px) 54vw, 400px" width="700" height="1275" alt="Robot Cruzr của phòng Lab" fetchpriority="high">
+      <svg class="face" viewBox="0 0 700 1275" aria-hidden="true">
+        <ellipse cx="339" cy="202" rx="170" ry="150" fill="#0A1020"/>
+        <g class="eyes" id="eyes"><rect x="252" y="150" width="46" height="82" rx="23"/><rect x="380" y="150" width="46" height="82" rx="23"/></g>
+        <path class="smile" d="M306 268q33 26 66 0"/>
       </svg>
     </div>
   </div>
@@ -102,62 +115,72 @@ if(!t)t=matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';d.datas
   <div class="wrap about-in">
     <div class="about-text">
       <h2 data-cfg="gioi_thieu_tieu_de">Học bằng cách làm ra thứ dùng được</h2>
-      <p class="big" data-cfg="gioi_thieu_1">T&amp;A Lab (Technology and Application Lab) là nơi tân sinh viên, sinh viên đang học và cựu sinh viên ngồi chung một phòng, cùng nghiên cứu và cùng làm dự án.</p>
+      <p class="big" data-cfg="gioi_thieu_1">T&amp;A Lab (Technology and Application) là nơi tân sinh viên, sinh viên đang học và cựu sinh viên ngồi chung một phòng, cùng nghiên cứu và cùng làm dự án.</p>
       <p data-cfg="gioi_thieu_2">Lab cũng nhận dự án nghiên cứu và phát triển từ doanh nghiệp, nên thành viên được làm việc với yêu cầu thật ngay khi còn đi học.</p>
     </div>
-    <figure class="ph ph-a"><img data-cfg-img="gioi_thieu_anh_1" src="assets/img/ai-lead.webp" srcset="assets/img/ai-lead-800.webp 800w, assets/img/ai-lead.webp 1600w" sizes="(max-width:900px) 92vw, 60vw" width="1600" height="1067" loading="lazy" alt="Buổi hướng dẫn robot tại AI Lab"></figure>
-    <figure class="ph ph-b"><img data-cfg-img="gioi_thieu_anh_2" src="assets/img/ai-team.webp" srcset="assets/img/ai-team-800.webp 800w, assets/img/ai-team.webp 1600w" sizes="(max-width:900px) 60vw, 34vw" width="1600" height="1076" loading="lazy" alt="Nhóm sinh viên cùng xem mã nguồn"></figure>
+    <figure class="ph ph-a"><img data-cfg-img="gioi_thieu_anh_1" src="assets/img/vtv-lab.webp" srcset="assets/img/vtv-lab-800.webp 800w, assets/img/vtv-lab.webp 1600w" sizes="(max-width:900px) 92vw, 60vw" width="1600" height="848" loading="lazy" alt="Thành viên T&A Lab cùng robot tại phòng B304"></figure>
+    <figure class="ph ph-b"><img data-cfg-img="gioi_thieu_anh_2" src="assets/img/vtv-lab-2.webp" srcset="assets/img/vtv-lab-2-800.webp 800w, assets/img/vtv-lab-2.webp 1600w" sizes="(max-width:900px) 60vw, 34vw" width="1600" height="968" loading="lazy" alt="Sinh viên trao đổi bài tại phòng B304"></figure>
   </div>
 </section>
 
 <section class="org" id="doi-ngu">
   <div class="wrap">
-    <h2 data-cfg="doi_ngu_tieu_de">Cơ cấu tổ chức</h2>
+    <div class="org-head"><h2 data-cfg="doi_ngu_tieu_de">Cơ cấu tổ chức</h2><div id="advisor"></div></div>
     <div class="tree" id="people"></div>
   </div>
 </section>
 
 <section class="events" id="su-kien">
-  <div class="wrap">
+  <div class="wrap ev-head">
     <h2 data-cfg="su_kien_tieu_de">Sự kiện lớn đã tham gia</h2>
-    <div id="events"></div>
-    <p class="more"><button class="btn ghost" id="more-events" type="button" hidden>Xem các năm trước</button></p>
+    <div class="years" id="years"></div>
   </div>
+  <div id="events"></div>
+  <p class="wrap more"><button class="btn ghost" id="more-events" type="button" hidden>Xem các năm trước</button></p>
 </section>
 
 <section class="projects" id="du-an">
   <div class="wrap">
     <div class="split-head"><h2 data-cfg="du_an_tieu_de">Dự án nổi bật</h2><div class="chips" id="chips" role="group" aria-label="Lọc dự án theo lĩnh vực"></div></div>
-    <div class="pgrid" id="projects"></div>
+    <div class="pbig" id="projects"></div>
+    <div class="plist" id="projects-more"></div>
+    <p class="more"><button class="btn ghost" id="more-projects" type="button" hidden>Xem tất cả dự án</button></p>
+    <div class="channels" id="channels" hidden><h3 data-cfg="kenh_tieu_de">Các kênh Lab đang làm</h3><ul id="channel-list"></ul></div>
   </div>
 </section>
 
 <section class="gallery" id="hinh-anh">
-  <div class="wrap"><h2 data-cfg="hinh_anh_tieu_de">Hình ảnh và video</h2></div>
-  <div class="mosaic" id="gallery"></div>
-</section>
-
-<section class="visit" id="lien-he">
-  <div class="map" id="map" role="region" aria-label="Bản đồ đường đến phòng Lab"></div>
-  <div class="wrap visit-in">
-    <div class="visit-card">
-      <h2 data-cfg="lien_he_tieu_de">Ghé phòng Lab</h2>
-      <ul class="contact" id="contact"></ul>
-      <a class="btn" id="direct" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=10.953022,106.801869">Chỉ đường</a>
+  <div class="wrap">
+    <div class="split-head"><h2 data-cfg="hinh_anh_tieu_de">Hình ảnh và video</h2><div class="chips tabs" id="albums" role="group" aria-label="Chọn bộ ảnh"></div></div>
+    <div class="album">
+      <button class="stage" id="stage" type="button"></button>
+      <div class="thumbs" id="thumbs"></div>
     </div>
   </div>
 </section>
 
-<section class="partners" id="doi-tac">
-  <div class="wrap">
-    <h2 data-cfg="doi_tac_tieu_de">Đơn vị đã hợp tác</h2>
-    <ul id="partners"></ul>
+<section class="places" id="noi-da-quay">
+  <div class="wrap places-in">
+    <div class="places-text">
+      <h2 data-cfg="dia_diem_tieu_de">Những nơi đã đến quay</h2>
+      <p data-cfg="dia_diem_mo_ta">Từ rừng thông Đà Lạt đến đất mũi Cà Mau, đội truyền thông của Lab mang máy đi khắp phía Nam.</p>
+      <ul class="spots" id="spots"></ul>
+      <figure class="spot-pic" id="spot-pic" hidden></figure>
+    </div>
+    <div class="vn" id="vn" role="img" aria-label="Bản đồ các nơi đã đến quay"></div>
   </div>
 </section>
 
+<section class="partners" id="doi-tac">
+  <div class="wrap split-head">
+    <h2 data-cfg="doi_tac_tieu_de">Đơn vị đã hợp tác</h2>
+    <div class="arrows"><button class="ib line" type="button" id="pt-prev" aria-label="Đối tác trước"><svg class="ic" viewBox="0 0 24 24"><use href="#i-left"/></svg></button><button class="ib line" type="button" id="pt-next" aria-label="Đối tác sau"><svg class="ic" viewBox="0 0 24 24"><use href="#i-right"/></svg></button></div>
+  </div>
+  <div class="wrap"><ul class="belt" id="partners"></ul></div>
+</section>
+
 <section class="criteria" id="tieu-chi">
-  <div class="wrap"><h2 data-cfg="tieu_chi_tieu_de">Ba điều Lab tìm ở một thành viên</h2></div>
-  <div class="walls" id="criteria"></div>
+  <div class="wrap"><h2 data-cfg="tieu_chi_tieu_de">Ba điều Lab tìm ở một thành viên</h2><div class="walls" id="criteria"></div></div>
 </section>
 
 <section class="join" id="dang-ky">
@@ -165,16 +188,16 @@ if(!t)t=matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';d.datas
     <div class="join-text">
       <h2 data-cfg="dang_ky_tieu_de">Đăng ký tham gia</h2>
       <p data-cfg="dang_ky_mo_ta">Điền vài dòng dưới đây. Ban chủ nhiệm sẽ liên hệ qua số điện thoại hoặc Zalo bạn để lại.</p>
-      <div class="join-robot" aria-hidden="true"><i class="mk head"></i></div>
+      <figure class="join-pic"><img src="assets/img/truyen-hinh-800.webp" srcset="assets/img/truyen-hinh-800.webp 800w, assets/img/truyen-hinh.webp 1440w" sizes="(max-width:900px) 92vw, 460px" width="1440" height="960" loading="lazy" alt="Thành viên T&amp;A Lab tại phòng B304"></figure>
     </div>
     <form class="form" id="join-form" novalidate>
       <div class="f"><label for="j-name">Họ và tên</label><input id="j-name" name="name" autocomplete="name" required maxlength="80"></div>
       <div class="f half"><label for="j-phone">Điện thoại hoặc Zalo</label><input id="j-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required maxlength="20"></div>
       <div class="f half"><label for="j-email">Email <span>(không bắt buộc)</span></label><input id="j-email" name="email" type="email" autocomplete="email" maxlength="120"></div>
       <div class="f"><label for="j-class">Lớp, khoa hoặc trường</label><input id="j-class" name="class" required maxlength="120" placeholder="Ví dụ: 24CT111, Khoa Công nghệ Thông tin"></div>
-      <fieldset class="f"><legend>Nhóm bạn muốn tham gia</legend><div class="picks" id="picks"></div></fieldset>
-      <div class="f"><label for="j-why">Bạn muốn làm gì cùng Lab? <span>(không bắt buộc)</span></label><textarea id="j-why" name="why" rows="3" maxlength="800"></textarea></div>
-      <div class="hp" aria-hidden="true"><label>Để trống ô này<input name="website" tabindex="-1" autocomplete="off"></label></div>
+      <fieldset class="f wants"><legend>Bạn thích làm gì? <span>(chọn bao nhiêu cũng được)</span></legend><div id="picks"></div></fieldset>
+      <div class="f"><label for="j-why">Điều khác bạn muốn nói <span>(không bắt buộc)</span></label><textarea id="j-why" name="why" rows="3" maxlength="800"></textarea></div>
+      <div class="hp" aria-hidden="true"><label>Để trống ô này<input name="lab_trong" tabindex="-1" autocomplete="off"></label></div>
       <p class="err" id="join-err" role="alert" hidden></p>
       <button class="btn yellow" type="submit">Gửi đăng ký</button>
       <p class="fine">Thông tin chỉ dùng để liên hệ tuyển thành viên và không hiển thị công khai. <a id="gform" href="#" target="_blank" rel="noopener" hidden>Mở bằng Google Form</a></p>
@@ -182,37 +205,59 @@ if(!t)t=matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';d.datas
     <div class="done" id="join-done" hidden tabindex="-1"><h3>Đã gửi đăng ký</h3><p>Cảm ơn bạn. Nếu cần gấp, hãy nhắn Zalo cho Lab.</p><a class="btn yellow" data-zalo target="_blank" rel="noopener" href="https://zalo.me/0946734111">Nhắn Zalo</a></div>
   </div>
 </section>
+<section class="visit" id="lien-he">
+  <div class="map" id="map" role="region" aria-label="Bản đồ đường đến phòng Lab"></div>
+  <div class="wrap visit-in">
+    <div class="visit-card">
+      <h2 data-cfg="lien_he_tieu_de">Ghé phòng Lab</h2>
+      <ul class="contact" id="contact"></ul>
+      <a class="btn" id="direct" target="_blank" rel="noopener" href="https://maps.app.goo.gl/UbZzpaVaMZdtdH2r5">Mở Google Maps</a>
+    </div>
+  </div>
+</section>
 </main>
 
 <footer class="foot">
   <div class="wrap foot-in">
-    <a class="lockup" href="#dau-trang" aria-label="T&amp;A Lab, về đầu trang"><span class="tile-l"><i class="mk head"></i></span><i class="mk word"></i></a>
-    <p data-cfg="chan_trang">Câu lạc bộ Công nghệ và Ứng dụng, Khoa Công nghệ Thông tin, Trường Đại học Lạc Hồng.</p>
-    <p class="credits" id="credits"></p>
+    <div class="f-brand"><a class="lockup" href="#dau-trang" aria-label="T&amp;A Lab, về đầu trang"><span class="tile-l"><i class="mk head"></i></span><i class="mk word"></i></a>
+      <p data-cfg="chan_trang">Câu lạc bộ Công nghệ và Ứng dụng, Khoa Công nghệ Thông tin, Trường Đại học Lạc Hồng.</p>
+      <ul class="f-social" id="f-social"></ul></div>
+    <nav aria-label="Liên kết cuối trang"><h3>Khám phá</h3><ul><li><a href="#gioi-thieu">Giới thiệu</a></li><li><a href="#doi-ngu">Đội ngũ</a></li><li><a href="#su-kien">Sự kiện</a></li><li><a href="#du-an">Dự án</a></li><li><a href="#hinh-anh">Hình ảnh</a></li><li><a href="#dang-ky">Đăng ký tham gia</a></li></ul></nav>
+    <div><h3>Liên hệ</h3><ul id="f-contact"></ul></div>
   </div>
+  <div class="wrap foot-end"><p>© <span id="nam">2026</span> T&amp;A Lab, Trường Đại học Lạc Hồng</p><a href="https://github.com/KietDes/Landingpage_CLB_CNUD#ghi-nguồn" target="_blank" rel="noopener">Nguồn tư liệu</a></div>
 </footer>
 
 <div class="chat" id="chat">
-  <button class="bubble" id="bubble" type="button" aria-expanded="false" aria-controls="panel" aria-label="Mở hộp trò chuyện"><i class="mk head"></i><svg class="ic close" viewBox="0 0 24 24"><use href="#i-x"/></svg></button>
-  <div class="panel" id="panel" role="dialog" aria-label="Trò chuyện với T&A Lab" hidden>
-    <div class="p-head"><button class="ib back" id="p-back" type="button" aria-label="Quay lại" hidden><svg class="ic" viewBox="0 0 24 24"><use href="#i-back"/></svg></button><strong id="p-title">T&amp;A Lab</strong></div>
+  <button class="bubble" id="bubble" type="button" aria-expanded="false" aria-controls="panel"><span class="b-logo"><i class="mk head"></i></span><span class="b-text">Hỏi Lab</span><svg class="ic close" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-x"/></svg></button>
+  <div class="panel" id="panel" role="dialog" aria-label="Hỏi T&A Lab" hidden>
+    <div class="p-head">
+      <button class="ib back" id="p-back" type="button" aria-label="Quay lại" hidden><svg class="ic" viewBox="0 0 24 24"><use href="#i-back"/></svg></button>
+      <span class="b-logo" id="p-logo"><i class="mk head"></i></span>
+      <strong id="p-title">T&amp;A Lab</strong>
+      <button class="ib" id="p-x" type="button" aria-label="Đóng"><svg class="ic" viewBox="0 0 24 24"><use href="#i-x"/></svg></button>
+    </div>
     <div class="p-body" id="p-main">
-      <div class="log" id="log" aria-live="polite"></div>
-      <div class="qs" id="qs"></div>
-      <div class="p-act"><a class="btn zalo" data-zalo target="_blank" rel="noopener" href="https://zalo.me/0946734111">Nhắn Zalo</a><button class="btn ghost" id="open-fb" type="button">Phản hồi</button></div>
+      <p class="hi" data-cfg="chat_chao">Chào bạn! Lab giúp được gì cho bạn?</p>
+      <ul class="acts">
+        <li><a class="act zalo" data-zalo target="_blank" rel="noopener" href="https://zalo.me/0946734111"><span class="a-ic"><svg class="ic" viewBox="0 0 24 24"><use href="#i-chat"/></svg></span><span><b>Nhắn Zalo</b><small id="zalo-so">094 673 41 11</small></span><svg class="ic go" viewBox="0 0 24 24"><use href="#i-right"/></svg></a></li>
+        <li><a class="act" id="p-join" href="#dang-ky"><span class="a-ic"><svg class="ic" viewBox="0 0 24 24"><use href="#i-join"/></svg></span><span><b>Đăng ký tham gia</b><small>Điền form mất khoảng một phút</small></span><svg class="ic go" viewBox="0 0 24 24"><use href="#i-right"/></svg></a></li>
+        <li><button class="act" id="open-fb" type="button"><span class="a-ic"><svg class="ic" viewBox="0 0 24 24"><use href="#i-pen"/></svg></span><span><b>Phản hồi</b><small>Góp ý hoặc báo lỗi trang web</small></span><svg class="ic go" viewBox="0 0 24 24"><use href="#i-right"/></svg></button></li>
+      </ul>
+      <div class="faq"><h3>Câu hỏi thường gặp</h3><div id="qs"></div></div>
     </div>
     <form class="p-body fb" id="fb-form" hidden novalidate>
-      <p>Bạn thấy trang này cần sửa hay thêm gì?</p>
-      <fieldset><legend class="vh">Loại phản hồi</legend><div class="picks" id="fb-kinds">
+      <fieldset><legend>Bạn muốn gửi gì?</legend><div class="picks" id="fb-kinds">
         <label><input type="radio" name="kind" value="Góp ý" checked><span>Góp ý</span></label><label><input type="radio" name="kind" value="Báo lỗi"><span>Báo lỗi</span></label><label><input type="radio" name="kind" value="Nội dung sai"><span>Nội dung sai</span></label>
       </div></fieldset>
-      <label class="vh" for="fb-msg">Nội dung phản hồi</label>
-      <textarea id="fb-msg" name="msg" rows="5" maxlength="1500" required placeholder="Ví dụ: ảnh ở phần Sự kiện mở chậm trên điện thoại"></textarea>
-      <div class="hp" aria-hidden="true"><label>Để trống ô này<input name="website" tabindex="-1" autocomplete="off"></label></div>
+      <div><label for="fb-msg">Nội dung</label>
+      <textarea id="fb-msg" name="msg" rows="4" maxlength="1500" required placeholder="Ví dụ: ảnh ở phần Sự kiện mở chậm trên điện thoại"></textarea></div>
+      <div class="hp" aria-hidden="true"><label>Để trống ô này<input name="lab_trong" tabindex="-1" autocomplete="off"></label></div>
       <p class="fine">Phản hồi được đăng công khai trên GitHub của trang. Đừng ghi số điện thoại hay thông tin riêng.</p>
       <p class="err" id="fb-err" role="alert" hidden></p>
       <button class="btn" type="submit">Gửi phản hồi</button>
     </form>
+    <div class="p-body sent" id="fb-done" hidden tabindex="-1"><b>Đã gửi phản hồi</b><p>Cảm ơn bạn đã giúp trang tốt hơn.</p><button class="btn ghost" id="fb-again" type="button">Về đầu hộp thoại</button></div>
   </div>
 </div>
 

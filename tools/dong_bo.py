@@ -163,7 +163,7 @@ def resolve(u):
                 if min(im.size) < 150:
                     continue
                 name = f'assets/auto/{key}-{len(imgs) + 1}.webp'
-                for w, f in ((1600, name), (800, name.replace('.webp', '-800.webp'))):
+                for w, f in ((1600, name), (800, name.replace('.webp', '-800.webp')), (360, name.replace('.webp', '-360.webp'))):
                     b = im.copy(); b.thumbnail((w, w * 2)); b.save(ROOT / f, quality=80, method=4)
                 imgs.append(name)
             except Exception as e:
@@ -177,7 +177,7 @@ def sync_media(site):
     AUTO.mkdir(parents=True, exist_ok=True)
     media, need, used = load('media.json', {}), [], set()
     T = site['tabs']
-    want = [(r.get('linkbaiviet'), r.get('linkvideo'), r.get('anh')) for r in T.get('SuKien', [])] + [(r.get('link'), '', r.get('anh')) for r in T.get('DuAn', [])] + [(r.get('linkanhvideohoacbaiviet') or r.get('link'), '', r.get('anhbia')) for r in T.get('HinhAnh', [])]
+    want = [(r.get('linkbaiviet'), r.get('linkvideo'), r.get('anh')) for r in T.get('SuKien', [])] + [(r.get('link'), '', r.get('anh')) for r in T.get('DuAn', []) + T.get('DiaDiem', [])] + [(r.get('linkanhvideohoacbaiviet') or r.get('link'), '', r.get('anhbia')) for r in T.get('HinhAnh', [])]
     for link, video, anh in want:
         own = [s.strip() for s in re.split(r'[\n,]+', anh or '') if s.strip()]
         if any(is_img(s) or 'drive.google.com' in s or not s.startswith('http') for s in own):
@@ -190,7 +190,7 @@ def sync_media(site):
     with cf.ThreadPoolExecutor(4) as ex:
         for u, m in ex.map(resolve, need[:40]):
             media[u] = m; print(len(m['imgs']), 'ảnh', u[:110])
-    keep = {f for u in used for i in media.get(u, {}).get('imgs', []) for f in (i, i.replace('.webp', '-800.webp'))}
+    keep = {f for u in used for i in media.get(u, {}).get('imgs', []) for f in (i, i.replace('.webp', '-800.webp'), i.replace('.webp', '-360.webp'))}
     for u in [u for u in media if u not in used]:
         del media[u]
     for f in AUTO.glob('*.webp'):
