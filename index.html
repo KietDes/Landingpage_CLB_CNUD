@@ -194,14 +194,20 @@ if(!t)t=matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';d.datas
       <ol class="steps" id="steps" aria-label="Ba bước đăng ký">
         <li><button type="button" data-to="1"><i>1</i><span>Thông tin</span></button></li>
         <li><button type="button" data-to="2"><i>2</i><span>Sở thích</span></button></li>
-        <li><button type="button" data-to="3"><i>3</i><span>Bổ sung</span></button></li>
+        <li><button type="button" data-to="3"><i>3</i><span>Mục đích</span></button></li>
       </ol>
       <div class="step" data-step="1" role="group" aria-labelledby="st-1">
-        <div class="step-h"><h3 id="st-1" tabindex="-1">Bạn là ai?</h3><p>Để ban chủ nhiệm biết cách liên hệ với bạn.</p></div>
-          <div class="f half"><label for="j-name">Họ và tên</label><input id="j-name" name="name" autocomplete="name" required maxlength="80"></div>
+        <div class="step-h"><h3 id="st-1" tabindex="-1">Bạn muốn đăng ký gì?</h3><p>Chọn một ô, rồi để lại cách liên hệ với bạn.</p></div>
+          <div class="f kinds" role="radiogroup" aria-labelledby="st-1">
+            <label class="field kind"><input type="radio" name="loai" value="Tham gia trải nghiệm"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-robot"/></svg><span>Tham gia trải nghiệm<small>Thử hoạt động của Lab trước</small></span></label>
+            <label class="field kind"><input type="radio" name="loai" value="Thành viên CLB"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-team"/></svg><span>Trở thành thành viên CLB<small>Sinh hoạt lâu dài cùng Lab</small></span></label>
+          </div>
+          <div class="f" id="g-theo" role="radiogroup" aria-labelledby="l-theo" hidden><p class="lab" id="l-theo">Bạn đăng ký cho</p><div class="picks"><label><input type="radio" name="theo" value="Cá nhân" checked><span>Cá nhân</span></label><label><input type="radio" name="theo" value="Nhóm"><span>Nhóm</span></label></div></div>
+          <div class="f half"><label for="j-name" id="l-name">Họ và tên</label><input id="j-name" name="name" autocomplete="name" required maxlength="80"></div>
           <div class="f half"><label for="j-phone">Điện thoại hoặc Zalo</label><input id="j-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required maxlength="20"></div>
-          <div class="f half"><label for="j-class">Lớp</label><input id="j-class" name="class" required maxlength="40" placeholder="Ví dụ: 24CT111"></div>
-          <div class="f half"><label for="j-khoa">Khoa</label><input id="j-khoa" name="khoa" required maxlength="80" placeholder="Ví dụ: Công nghệ Thông tin"></div>
+          <div class="f" id="g-donvi" hidden><label for="j-donvi">Đơn vị của nhóm</label><input id="j-donvi" name="donvi" autocomplete="organization" maxlength="120" placeholder="Ví dụ: lớp 24CT111, câu lạc bộ, công ty"></div>
+          <div class="f half" id="g-class"><label for="j-class">Lớp</label><input id="j-class" name="class" required maxlength="40" placeholder="Ví dụ: 24CT111"></div>
+          <div class="f half" id="g-khoa"><label for="j-khoa">Khoa</label><input id="j-khoa" name="khoa" required maxlength="80" placeholder="Ví dụ: Công nghệ Thông tin"></div>
           <div class="f"><label for="j-email">Email <span>(không bắt buộc)</span></label><input id="j-email" name="email" type="email" autocomplete="email" maxlength="120"></div>
       </div>
       <div class="step" data-step="2" role="group" aria-labelledby="st-2" hidden>
@@ -209,11 +215,14 @@ if(!t)t=matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';d.datas
         <div class="f wants" id="picks"></div>
       </div>
       <div class="step" data-step="3" role="group" aria-labelledby="st-3" hidden>
-        <div class="step-h"><h3 id="st-3" tabindex="-1">Thông tin bổ sung</h3><p>Chưa tiện thì để trống cả bước này rồi bấm gửi.</p></div>
+        <div class="step-h"><h3 id="st-3" tabindex="-1">Mục đích đăng ký</h3><p>Chọn một hoặc nhiều mục đích của bạn.</p></div>
+          <div class="f" id="g-md"><div class="picks" id="purposes" role="group" aria-labelledby="st-3"></div><input id="j-mdk" name="mucdichkhac" maxlength="160" placeholder="Ghi mục đích khác của bạn" aria-label="Mục đích khác" hidden></div>
+          <div class="f more" id="g-rieng" hidden><p class="lab">Thông tin thành viên <span>(không bắt buộc, có thể bổ sung sau)</span></p>
           <div class="f"><label for="j-cccd">Số căn cước công dân</label><input id="j-cccd" name="cccd" inputmode="numeric" autocomplete="off" maxlength="16" placeholder="12 chữ số"></div>
           <div class="f half"><label for="j-stk">Số tài khoản ngân hàng</label><input id="j-stk" name="stk" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="30"></div>
           <div class="f half"><label for="j-nh">Ngân hàng</label><input id="j-nh" name="nganhang" list="ds-nh" autocomplete="off" maxlength="60" placeholder="Ví dụ: Vietcombank"><datalist id="ds-nh"><option value="Vietcombank"><option value="VietinBank"><option value="BIDV"><option value="Agribank"><option value="MB Bank"><option value="Techcombank"><option value="ACB"><option value="VPBank"><option value="TPBank"><option value="Sacombank"><option value="HDBank"><option value="VIB"><option value="SHB"><option value="OCB"><option value="MSB"><option value="SeABank"><option value="Eximbank"><option value="Nam A Bank"><option value="LPBank"><option value="KienlongBank"></datalist></div>
-          <div class="f"><label for="j-why">Điều khác bạn muốn nói</label><textarea id="j-why" name="why" rows="3" maxlength="800"></textarea></div>
+          </div>
+          <div class="f"><label for="j-why">Điều khác bạn muốn nói <span>(không bắt buộc)</span></label><textarea id="j-why" name="why" rows="3" maxlength="800"></textarea></div>
       </div>
       <div class="hp" aria-hidden="true"><label>Để trống ô này<input name="lab_trong" tabindex="-1" autocomplete="off"></label></div>
       <p class="err" id="join-err" role="alert" hidden></p>

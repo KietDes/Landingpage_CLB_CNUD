@@ -310,7 +310,7 @@ belt.addEventListener('scroll', () => { if (beltW && belt.scrollLeft >= belt.scr
 $('#pt-prev').onclick = () => { beltHold = Date.now(); beltGo(-1); }; $('#pt-next').onclick = () => { beltHold = Date.now(); beltGo(1); };
 let beltSeen = false; setInterval(() => { if (!beltSeen || !beltW || document.hidden || lb.open || belt.matches(':hover') || belt.contains(document.activeElement) || Date.now() - beltHold < 3000) return; beltGo(1); }, 3000);
 function rCriteria() { $('#criteria').replaceChildren(...rows('TieuChi').map(r => el('article', { class: 'w3' }, el('p', { class: 't', 'aria-hidden': 'true' }, String(r.chulon || '').replace(/\s*\n\s*/g, ' '), el('i', {}, r.chudoc)), el('h3', {}, r.tieuchi), el('p', {}, r.giaithich)))); }
-let pickAt;
+let pickAt; const KHAC = 'Mục đích khác';
 function countPicks() {
   $$('#picks button.field').forEach(x => { const n = $$('#picks .want').filter(w => w.dataset.g === x.dataset.g).flatMap(w => $$('input:checked', w)).length, b = $('b', x); b.hidden = !n; b.textContent = n; });
   const all = $$('#picks input:checked').map(i => i.value); $('#picked').textContent = all.length ? 'Đã chọn: ' + all.join(', ') : 'Chưa chọn việc nào';
@@ -330,6 +330,8 @@ function rForm() {
     ...names.filter(n => !tabbed || of(n).length > 1).map(n => el('div', { class: 'want', id: 'want-' + names.indexOf(n), 'data-g': n, role: 'group', 'aria-label': n || null }, el('div', { class: 'picks' }, of(n).map(t => el('label', {}, box(t), el('span', {}, t)))))),
     el('p', { class: 'picked', id: 'picked', 'aria-live': 'polite' })].filter(Boolean));
   if (tabbed) open(pickAt); countPicks();
+  const had = $$('#purposes input:checked').map(i => i.value), md = lines(cfg('dang_ky_muc_dich', 'Học thêm kỹ năng|Làm dự án, nghiên cứu|Tham gia cuộc thi|Tham quan, giao lưu|Hợp tác với Lab')).filter(t => t !== KHAC);
+  $('#purposes').replaceChildren(...[...md, KHAC].map(t => el('label', {}, el('input', { type: 'checkbox', name: 'mucdich', value: t, checked: had.includes(t) }), el('span', {}, t))));
   const v = src.forms?.dangky?.xem; $('#gform').hidden = !v; if (v) $('#gform').href = v;
 }
 function rFaq() {
@@ -401,15 +403,30 @@ const bot = f => f.elements.lab_trong.value; // ô ẩn, người thật không 
 function fail(box, msg, field) { $$('.bad', box.closest('form')).forEach(n => n.classList.remove('bad')); box.textContent = msg; box.hidden = false; if (field) { field.classList.add('bad'); field.focus(); field.addEventListener('input', () => field.classList.remove('bad'), { once: true }); } }
 /* đăng ký theo ba bước: xong bước nào mới mở bước kế, quay lại không mất chữ đã điền */
 const jf = $('#join-form'), jErr = $('#join-err'), jNext = $('#j-next'), jv = n => jf.elements[n].value.trim(), tight = n => jv(n).replace(/[\s.-]/g, ''), jTeam = () => $$('input[name=team]:checked', jf).map(i => i.value);
+const THU = 'Tham gia trải nghiệm', jKind = () => jf.elements.loai.value, isGroup = () => jKind() === THU && jf.elements.theo.value === 'Nhóm', isMember = () => !!jKind() && jKind() !== THU;
+const jAims = () => $$('#purposes input:checked').map(i => i.value === KHAC ? jv('mucdichkhac') : i.value).filter(Boolean), other = () => $$('#purposes input:checked').some(i => i.value === KHAC);
+/* chỉ hỏi phần cần cho lựa chọn đang chọn: nhóm thì hỏi đơn vị, thành viên mới hỏi căn cước và ngân hàng */
+function fit() {
+  $('#g-theo').hidden = jKind() !== THU; $('#g-donvi').hidden = !isGroup(); $('#g-class').hidden = $('#g-khoa').hidden = isGroup(); $('#g-rieng').hidden = !isMember();
+  $('#l-name').textContent = isGroup() ? 'Họ và tên người đại diện' : 'Họ và tên'; $('#j-mdk').hidden = !other();
+}
+jf.addEventListener('change', e => { fit(); if (['loai', 'theo', 'mucdich'].includes(e.target.name)) { jErr.hidden = true; $$('.bad', jf).forEach(x => x.classList.remove('bad')); } if (e.target.value === KHAC && e.target.checked) $('#j-mdk').focus(); });
+jf.addEventListener('reset', () => setTimeout(fit));
+const jEl = n => { const x = jf.elements[n]; return x instanceof RadioNodeList ? x[0] : x; };
 let step = 1, reach = 1;
 const jCheck = {
-  1: () => jv('name').length < 2 ? ['Bạn chưa điền họ và tên.', 'name']
+  1: () => !jKind() ? ['Bạn chọn giúp Lab: tham gia trải nghiệm hay trở thành thành viên CLB.', 'loai']
+    : jv('name').length < 2 ? ['Bạn chưa điền họ và tên.', 'name']
     : jv('phone').replace(/\D/g, '').length < 9 ? ['Số điện thoại cần ít nhất 9 chữ số.', 'phone']
-    : !jv('class') ? ['Bạn chưa điền lớp.', 'class']
-    : !jv('khoa') ? ['Bạn chưa điền khoa.', 'khoa']
+    : isGroup() && !jv('donvi') ? ['Bạn chưa điền đơn vị của nhóm.', 'donvi']
+    : !isGroup() && !jv('class') ? ['Bạn chưa điền lớp.', 'class']
+    : !isGroup() && !jv('khoa') ? ['Bạn chưa điền khoa.', 'khoa']
     : jv('email') && !/^\S+@\S+\.\S+$/.test(jv('email')) ? ['Email chưa đúng dạng, ví dụ ten@gmail.com.', 'email'] : null,
   2: () => jTeam().length ? null : ['Bạn chọn ít nhất một việc bạn thích, hoặc chọn "Chưa rõ, muốn thử trước".'],
-  3: () => tight('cccd') && !/^\d{12}$/.test(tight('cccd')) ? ['Số căn cước công dân cần đủ 12 chữ số.', 'cccd']
+  3: () => other() && !jv('mucdichkhac') ? ['Bạn ghi thêm mục đích khác của mình.', 'mucdichkhac']
+    : !jAims().length ? ['Bạn chọn ít nhất một mục đích đăng ký.', 'mucdich']
+    : !isMember() ? null
+    : tight('cccd') && !/^\d{12}$/.test(tight('cccd')) ? ['Số căn cước công dân cần đủ 12 chữ số.', 'cccd']
     : tight('stk') && !/^[a-z0-9]{4,20}$/i.test(tight('stk')) ? ['Số tài khoản chỉ gồm chữ và số, từ 4 đến 20 ký tự.', 'stk']
     : tight('stk') && !jv('nganhang') ? ['Bạn điền thêm tên ngân hàng của số tài khoản này.', 'nganhang']
     : jv('nganhang') && !tight('stk') ? ['Bạn điền thêm số tài khoản, hoặc để trống cả hai ô ngân hàng.', 'stk'] : null
@@ -423,12 +440,12 @@ function showStep(n, move = true) {
 }
 /* chỉ cuộn khi đầu thẻ đang nằm ngoài màn hình */
 function toCard(c) { const y = c.getBoundingClientRect().top; if (y < 76 || y > innerHeight * .6) scrollTo({ top: scrollY + y - 88, behavior: calm() ? 'auto' : 'smooth' }); }
-function goStep(n) { for (let k = Math.min(step, n); k < n; k++) { const bad = jCheck[k](); if (bad) { if (k !== step) showStep(k); fail(jErr, bad[0], jf.elements[bad[1]]); return false; } } showStep(n); return true; }
+function goStep(n) { for (let k = Math.min(step, n); k < n; k++) { const bad = jCheck[k](); if (bad) { if (k !== step) showStep(k); fail(jErr, bad[0], jEl(bad[1])); return false; } } showStep(n); return true; }
 $$('#steps button').forEach(b => { b.onclick = () => +b.dataset.to !== step && goStep(+b.dataset.to); });
 $('#j-back').onclick = () => showStep(step - 1);
-function cheer(name, phone, team) {
+function cheer(name, phone, team, kind) {
   const d = $('#join-done'); jf.hidden = true; d.hidden = false;
-  $('#done-t').textContent = 'Chúc mừng ' + name + '!'; $('#done-p').textContent = 'Đăng ký của bạn đã được gửi đến T&A Lab. Ban chủ nhiệm sẽ liên hệ với bạn qua số ' + phone + '.';
+  $('#done-t').textContent = 'Chúc mừng ' + name + '!'; $('#done-p').textContent = (kind === THU ? 'Đăng ký tham gia trải nghiệm' : 'Đăng ký thành viên CLB') + ' của bạn đã được gửi đến T&A Lab. Ban chủ nhiệm sẽ liên hệ với bạn qua số ' + phone + '.';
   $('#done-picks').replaceChildren(...team.map(t => el('li', {}, t)));
   $$('.bit', d).forEach(b => b.remove());
   const still = calm(), thin = innerWidth <= 600; /* máy tắt chuyển động thì giấy màu đứng yên quanh robot */
@@ -442,14 +459,17 @@ function cheer(name, phone, team) {
 $('#done-again').onclick = () => { $('#join-done').hidden = true; jf.hidden = false; reach = 1; showStep(1); };
 jf.addEventListener('submit', async e => {
   e.preventDefault(); if (jNext.disabled) return; if (step < 3) return goStep(step + 1);
-  const at = [1, 2, 3].find(k => jCheck[k]()); if (at) { const bad = jCheck[at](); if (at !== step) showStep(at); return fail(jErr, bad[0], jf.elements[bad[1]]); }
+  const at = [1, 2, 3].find(k => jCheck[k]()); if (at) { const bad = jCheck[at](); if (at !== step) showStep(at); return fail(jErr, bad[0], jEl(bad[1])); }
   jErr.hidden = true; if (bot(jf)) return fail(jErr, 'Trình duyệt đã tự điền một ô ẩn. Bạn tải lại trang rồi gửi lại giúp Lab.');
-  const team = jTeam(), name = jv('name'), phone = jv('phone'); jNext.disabled = true; jNext.textContent = 'Đang gửi';
-  try { await send('dangky', { name, phone, email: jv('email'), class: jv('class'), khoa: jv('khoa'), cccd: tight('cccd'), stk: tight('stk'), nganhang: jv('nganhang'), team, why: jv('why') }); jf.reset(); cheer(name, phone, team); }
+  const team = jTeam(), name = jv('name'), phone = jv('phone'), kind = jKind(), group = isGroup(), member = isMember(); jNext.disabled = true; jNext.textContent = 'Đang gửi';
+  try { await send('dangky', {
+    loai: kind, theo: group ? 'Nhóm' : 'Cá nhân', donvi: group && jv('donvi'), name, phone, email: jv('email'), class: !group && jv('class'), khoa: !group && jv('khoa'), team, mucdich: jAims().join(', '), why: jv('why'),
+    cccd: member && tight('cccd'), stk: member && tight('stk'), nganhang: member && jv('nganhang')
+  }); jf.reset(); cheer(name, phone, team, kind); }
   catch { fail(jErr, 'Chưa gửi được. Bạn kiểm tra mạng rồi bấm gửi lại, hoặc nhắn Zalo ' + cfg('dien_thoai', '094 673 41 11') + '.'); }
   jNext.disabled = false; jNext.textContent = 'Gửi đăng ký';
 });
-showStep(1, false);
+fit(); showStep(1, false);
 $('#fb-form').addEventListener('submit', async e => {
   e.preventDefault(); const f = e.target, err = $('#fb-err'), b = $('button[type=submit]', f), m = f.elements.msg.value.trim(); err.hidden = true;
   if (m.length < 6) return fail(err, 'Bạn viết thêm vài chữ để Lab hiểu cần sửa gì.', f.elements.msg);
