@@ -217,7 +217,7 @@ function rProjects() {
   const card = hot => r => {
     const link = safe(r.link), p = picturesOf(link, r.anh)[0];
     return el(link ? 'a' : 'article', { class: 'pj', href: link || null, target: link ? '_blank' : null, rel: link ? 'noopener' : null },
-      el('div', { class: 'im' }, p ? img(p, '', hot ? '(max-width:900px) 92vw, 400px' : '112px') : blank()),
+      el('div', { class: 'im' }, p ? img(p, '', hot ? '(max-width:1000px) 92vw, 580px' : '112px') : blank()),
       el('div', { class: 'tx' }, el('span', { class: 'meta' }, [r.linhvuc, r.nam].filter(Boolean).join(', ')), el('h3', {}, r.tenduan), r.thanhtich && el('b', { class: 'won' }, r.thanhtich), r.mota && el('p', {}, r.mota)));
   };
   $('#projects').replaceChildren(...big.map(card(true))); $('#projects').hidden = !big.length; $('#projects-more').replaceChildren(...some.map(card(false)));
