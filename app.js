@@ -177,7 +177,7 @@ function wires() {
 }
 const dateOf = s => { const m = String(s || '').match(/(?:(\d{1,2})[\/.-])?(?:(\d{1,2})[\/.-])?(\d{4})$/), iso = String(s || '').match(/^(\d{4})-(\d{2})-(\d{2})/); if (iso) return { d: +iso[3], m: +iso[2], y: +iso[1] }; if (!m) return { y: 0, m: 0, d: 0 }; return m[2] ? { d: +m[1], m: +m[2], y: +m[3] } : { d: 0, m: +(m[1] || 0), y: +m[3] }; };
 const sayDate = t => t.d ? `${t.d} tháng ${t.m}` : t.m ? `Tháng ${t.m}` : 'Trong năm';
-let openY = null;
+let namXem = null; // năm đang xem ở phần Sự kiện, mỗi lần chỉ một năm
 const arrows = (box, name) => {
   const go = d => box.scrollBy({ left: d * Math.max(260, box.clientWidth * .7), behavior: calm() ? 'auto' : 'smooth' });
   const b = [['left', -1, 'Xem sự kiện mới hơn'], ['right', 1, 'Xem sự kiện cũ hơn']].map(([ic, d, t]) => el('button', { class: 'ib line', type: 'button', 'aria-label': t + ' trong năm ' + name, onclick: () => go(d) }, icon(ic)));
@@ -187,20 +187,15 @@ const arrows = (box, name) => {
 };
 function rEvents() {
   const E = rows('SuKien').map(r => ({ r, t: dateOf(r.ngay) })).filter(e => e.r.tensukien && e.t.y).sort((a, b) => b.t.y - a.t.y || b.t.m - a.t.m || b.t.d - a.t.d);
-  const years = [...new Set(E.map(e => e.t.y))], keep = Math.max(1, +cfg('so_nam_hien', '2') || 2); if (!openY) openY = new Set(years.slice(0, keep));
+  const years = [...new Set(E.map(e => e.t.y))]; if (!years.includes(namXem)) namXem = years[0];
   const recent = years.filter(y => y > years[0] - 3), old = years.filter(y => y <= years[0] - 3);
   const row = y => {
     const list = E.filter(e => e.t.y === y), box = el('ol', { class: 'strip', tabindex: '0', 'aria-label': 'Sự kiện năm ' + y }, list.map(eventCard)); drag(box);
     return el('section', { class: 'yr', id: 'nam-' + y, 'aria-label': 'Năm ' + y }, el('div', { class: 'wrap yr-head' }, el('h3', { class: 'y' }, y), el('span', { class: 'n' }, list.length + ' sự kiện'), arrows(box, y)), box);
   };
-  const flip = (y, go) => {
-    const had = openY.has(y); had && !go ? openY.delete(y) : openY.add(y); rEvents();
-    if (!had || go) $('#nam-' + y)?.scrollIntoView({ behavior: calm() ? 'auto' : 'smooth', block: 'start' });
-  };
-  const chip = y => el('button', { class: 'chip', type: 'button', 'aria-pressed': String(openY.has(y)), 'data-y': y, onclick: () => { flip(y); $(`#years [data-y="${y}"]`)?.focus({ preventScroll: true }); } }, y);
+  const chip = y => el('button', { class: 'chip', type: 'button', 'aria-pressed': String(y === namXem), 'data-y': y, onclick: () => { if (y === namXem) return; namXem = y; rEvents(); $(`#years [data-y="${y}"]`)?.focus({ preventScroll: true }); } }, y);
   $('#years').replaceChildren(...[[ '3 năm gần nhất', recent], ['Các năm trước', old]].filter(g => g[1].length).map(([t, L]) => el('div', { role: 'group', 'aria-label': t }, el('span', {}, t), L.map(chip))));
-  $('#events').replaceChildren(...years.filter(y => openY.has(y)).map(row));
-  const next = years.find(y => !openY.has(y)), b = $('#more-events'); b.hidden = !next; b.textContent = 'Xem thêm năm ' + next; b.onclick = () => flip(next, true);
+  $('#events').replaceChildren(...(years.length ? [row(namXem)] : []));
 }
 function eventCard({ r, t }) {
   const link = safe(r.linkbaiviet), vid = safe(r.linkvideo) || (isVid(link) ? link : ''), pics = picturesOf([link, vid], r.anh), hot = isHot(r), cap = r.tensukien;
