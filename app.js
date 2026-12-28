@@ -389,11 +389,12 @@ $('#join-form').addEventListener('submit', async e => {
   if (v('name').length < 2) return fail(err, 'Bạn chưa điền họ và tên.', f.elements.name);
   if (v('phone').replace(/\D/g, '').length < 9) return fail(err, 'Số điện thoại cần ít nhất 9 chữ số.', f.elements.phone);
   if (v('email') && !/^\S+@\S+\.\S+$/.test(v('email'))) return fail(err, 'Email chưa đúng dạng, ví dụ ten@gmail.com.', f.elements.email);
-  if (!v('class')) return fail(err, 'Bạn chưa điền lớp, khoa hoặc trường.', f.elements.class);
+  if (!v('class')) return fail(err, 'Bạn chưa điền lớp.', f.elements.class);
+  if (!v('khoa')) return fail(err, 'Bạn chưa điền khoa.', f.elements.khoa);
   if (!team.length) return fail(err, 'Bạn chọn ít nhất một việc bạn thích, hoặc chọn "Chưa rõ, muốn thử trước".');
   if (bot(f)) return fail(err, 'Trình duyệt đã tự điền một ô ẩn. Bạn tải lại trang rồi gửi lại giúp Lab.');
   b.disabled = true; b.textContent = 'Đang gửi';
-  try { await send('dangky', { name: v('name'), phone: v('phone'), email: v('email'), class: v('class'), team, why: v('why') }); f.hidden = true; const d = $('#join-done'); d.hidden = false; d.focus(); f.reset(); }
+  try { await send('dangky', { name: v('name'), phone: v('phone'), email: v('email'), class: v('class'), khoa: v('khoa'), team, why: v('why') }); f.hidden = true; const d = $('#join-done'); d.hidden = false; d.focus(); f.reset(); }
   catch { fail(err, 'Chưa gửi được. Bạn kiểm tra mạng rồi bấm gửi lại, hoặc nhắn Zalo ' + cfg('dien_thoai', '094 673 41 11') + '.'); }
   b.disabled = false; b.textContent = 'Gửi đăng ký';
 });
