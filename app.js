@@ -354,7 +354,7 @@ den.onclick = () => {
 const coord = () => { const m = cfg('toa_do', '10.9530222, 106.8022549').match(/-?\d+(?:\.\d+)?/g) || []; return m.length > 1 ? [+m[0], +m[1]] : [10.9530222, 106.8022549]; };
 const ML = 'https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/5.6.1/'; let map, mapOn = false;
 const styleUrl = () => 'https://tiles.openfreemap.org/styles/' + (root.dataset.theme === 'dark' ? 'fiord' : 'liberty');
-function mapFrame() { const [a, b] = coord(); $('#map').replaceChildren(el('iframe', { title: 'Bản đồ đến T&A Lab', loading: 'lazy', src: `https://www.google.com/maps?q=${a},${b}&z=17&hl=vi&output=embed` })); }
+function mapFrame() { map = null; const [a, b] = coord(); $('#map').replaceChildren(el('iframe', { title: 'Bản đồ đến T&A Lab', loading: 'lazy', src: `https://www.google.com/maps?q=${a},${b}&z=17&hl=vi&output=embed` })); }
 function loadMap() {
   if (mapOn) return; mapOn = true;
   document.head.append(el('link', { rel: 'stylesheet', href: ML + 'maplibre-gl.min.css' }));
@@ -363,6 +363,7 @@ function loadMap() {
     const [la, ln] = coord(), wide = innerWidth > 760;
     map = new maplibregl.Map({ container: 'map', style: styleUrl(), center: [ln, la], zoom: 16.2, pitch: 48, bearing: -18, cooperativeGestures: true, attributionControl: false, locale: { 'CooperativeGesturesHandler.WindowsHelpText': 'Giữ Ctrl và cuộn để phóng to bản đồ', 'CooperativeGesturesHandler.MacHelpText': 'Giữ ⌘ và cuộn để phóng to bản đồ', 'CooperativeGesturesHandler.MobileHelpText': 'Dùng hai ngón tay để di chuyển bản đồ' } });
     if (wide) map.setPadding({ left: Math.min(520, innerWidth * .38), top: 40, bottom: 0, right: 0 }); else map.setPadding({ bottom: 70, top: 50, left: 0, right: 0 });
+    let drawn = false; map.once('styledata', () => { drawn = true; }); map.on('error', () => { if (!drawn) mapFrame(); });
     map.addControl(new maplibregl.AttributionControl({ compact: !wide }), wide ? 'bottom-right' : 'top-left');
     map.once('load', () => { if (!wide) $('.maplibregl-ctrl-attrib')?.classList.remove('maplibregl-compact-show'); });
     map.addControl(new maplibregl.NavigationControl({ visualizePitch: true }), 'top-right');
@@ -422,7 +423,7 @@ burger.onclick = () => menu(!nav.classList.contains('show')); nav.addEventListen
 /* ---------- theo dõi cuộn ---------- */
 const top = $('#top'), ioTop = new IntersectionObserver(([e]) => top.classList.toggle('off', !e.isIntersecting), { rootMargin: '-68px 0px 0px 0px' }); ioTop.observe($('#dau-trang'));
 const ioNav = new IntersectionObserver(es => es.forEach(e => { const a = $(`.nav a[href="#${e.target.id}"]:not(.btn)`); if (a) a.setAttribute('aria-current', e.isIntersecting); }), { rootMargin: '-45% 0px -50% 0px' }); $$('main section[id]').forEach(s => ioNav.observe(s));
-const ioMap = new IntersectionObserver(([e]) => { if (e.isIntersecting) { ioMap.disconnect(); loadMap(); } }, { rootMargin: '500px 0px' }); ioMap.observe($('#lien-he'));
+const ioMap = new IntersectionObserver(([e]) => { if (e.isIntersecting) { ioMap.disconnect(); loadMap(); } }, { rootMargin: '2200px 0px' }); ioMap.observe($('#lien-he')); $$('a[href="#lien-he"]').forEach(a => ['pointerenter', 'pointerdown', 'focus'].forEach(k => a.addEventListener(k, loadMap, { once: true })));
 new ResizeObserver(() => wires()).observe($('#people'));
 let vnW = 0; new ResizeObserver(([e]) => { const w = Math.round(e.contentRect.width); if (w !== vnW) { vnW = w; drawVN(); } }).observe($('#vn'));
 let bW = innerWidth; addEventListener('resize', () => { if (innerWidth !== bW) { bW = innerWidth; rPartners(); } });
