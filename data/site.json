@@ -234,6 +234,12 @@
     "muc": "Link Google Maps",
     "noidung": "https://maps.app.goo.gl/UbZzpaVaMZdtdH2r5",
     "ma": "link_ban_do"
+   },
+   {
+    "nhom": "Đăng ký",
+    "muc": "Các mục đích để chọn",
+    "noidung": "Học thêm kỹ năng\nLàm dự án, nghiên cứu\nTham gia cuộc thi\nTham quan, giao lưu\nHợp tác với Lab",
+    "ma": "dang_ky_muc_dich"
    }
   ],
   "NhanSu": [
