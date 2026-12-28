@@ -212,12 +212,13 @@ function eventCard({ r, t }) {
     el('div', { class: 'tx' }, r.ketqua && el('span', { class: 'prize' }, r.ketqua), el('h3', {}, r.tensukien), r.mota && el('p', {}, r.mota), link && el('a', { class: 'src', href: link, target: '_blank', rel: 'noopener' }, isFb(link) ? 'Xem trên Facebook' : 'Đọc bài viết')));
 }
 let field = '', allPj = false;
+const keep = q => { const b = $(q), c = b.querySelector('[aria-pressed=true]'); if (!c) return; c.focus({ preventScroll: true }); const x = c.getBoundingClientRect(), y = b.getBoundingClientRect(); if (x.left < y.left + 16 || x.right > y.right - 40) b.scrollLeft += x.left - y.left - 40; };
 function rProjects() {
   const P = rows('DuAn').filter(r => r.tenduan), F = [...new Set(P.flatMap(r => r.linhvuc.split(/\s*,\s*/)).filter(Boolean))];
   if (field && !F.includes(field)) field = '';
-  $('#chips').replaceChildren(...['', ...F].map(f => el('button', { class: 'chip', type: 'button', 'aria-pressed': String(f === field), onclick: () => { field = f; rProjects(); } }, f || 'Tất cả')));
+  $('#chips').replaceChildren(...['', ...F].map(f => el('button', { class: 'chip', type: 'button', 'aria-pressed': String(f === field), onclick: () => { field = f; rProjects(); keep('#chips'); } }, f || 'Tất cả')));
   const list = P.filter(r => !field || r.linhvuc.split(/\s*,\s*/).includes(field)).sort((a, b) => isHot(b) - isHot(a) || (+b.nam || 0) - (+a.nam || 0));
-  const big = field ? [] : list.filter(isHot).slice(0, 6), rest = list.filter(r => !big.includes(r)), some = allPj || field ? rest : rest.slice(0, 6);
+  const big = field ? [] : list.filter(isHot).slice(0, 6), rest = list.filter(r => !big.includes(r)), few = matchMedia('(max-width:600px)').matches ? 4 : 6, some = allPj || field ? rest : rest.slice(0, few);
   const card = hot => r => {
     const link = safe(r.link), p = picturesOf(link, r.anh)[0];
     return el(link ? 'a' : 'article', { class: 'pj', href: link || null, target: link ? '_blank' : null, rel: link ? 'noopener' : null },
@@ -225,7 +226,7 @@ function rProjects() {
       el('div', { class: 'tx' }, el('span', { class: 'meta' }, [r.linhvuc, r.nam].filter(Boolean).join(', ')), el('h3', {}, r.tenduan), r.thanhtich && el('b', { class: 'won' }, r.thanhtich), r.mota && el('p', {}, r.mota)));
   };
   $('#projects').replaceChildren(...big.map(card(true))); $('#projects').hidden = !big.length; $('#projects-more').replaceChildren(...some.map(card(false)));
-  const b = $('#more-projects'); b.hidden = some.length === rest.length; b.textContent = 'Xem tất cả ' + list.length + ' dự án'; b.onclick = () => { allPj = true; rProjects(); $('#projects-more').children[6]?.focus?.(); };
+  const b = $('#more-projects'); b.hidden = some.length === rest.length; b.textContent = 'Xem tất cả ' + list.length + ' dự án'; b.onclick = () => { allPj = true; rProjects(); $('#projects-more').children[few]?.focus?.(); };
 }
 /* hình ảnh: chọn bộ, ảnh lớn tự đổi, bấm ảnh nhỏ để xem */
 let album = '', shotAt = 0, shots = [];
@@ -235,7 +236,7 @@ function rGallery() {
     return { p, vid, al: r.album || 'Khác', cap, item: vid || (!p && frameOf(u)) ? { frame: frameOf(u) || [u, ''], cap, link: u } : { src: p || u, cap, link: isImg(u) || driveId(u) || !/^http/.test(u) ? '' : u } };
   }).filter(Boolean), names = [...new Set(all.map(s => s.al))];
   if (!names.includes(album)) { album = names[0]; shotAt = 0; }
-  $('#albums').replaceChildren(...names.map(n => el('button', { class: 'chip', type: 'button', 'aria-pressed': String(n === album), onclick: () => { album = n; shotAt = 0; rGallery(); [...$('#albums').children].find(c => c.textContent === n)?.focus({ preventScroll: true }); } }, n)));
+  $('#albums').replaceChildren(...names.map(n => el('button', { class: 'chip', type: 'button', 'aria-pressed': String(n === album), onclick: () => { album = n; shotAt = 0; rGallery(); keep('#albums'); } }, n)));
   shots = all.filter(s => s.al === album);
   $('#thumbs').replaceChildren(...shots.map((s, i) => el('button', { class: 'th', type: 'button', 'aria-label': (s.vid ? 'Video: ' : 'Ảnh: ') + (s.cap || i + 1), onclick: () => { rest = Date.now(); showShot(i); } }, s.p ? img(s.p, '', '160px') : blank(), s.vid && icon('play'))));
   $('#thumbs').scrollTo(0, 0); showShot(Math.min(shotAt, shots.length - 1));
@@ -442,7 +443,7 @@ async function live() {
   if (ch.length) draw(ch);
 }
 setTheme(root.dataset.theme);
-Promise.all([json('data/site.json'), json('data/media.json').catch(() => ({})), json('data/nguon.json').catch(() => ({}))]).then(([s, m, n]) => {
+Promise.all([(window.duLieu || Promise.reject()).catch(() => json('data/site.json')), json('data/media.json').catch(() => ({})), json('data/nguon.json').catch(() => ({}))]).then(([s, m, n]) => {
   tabs = s.tabs || {}; media = m; src = n; draw(Object.keys(R)); autoMusic();
   if (location.hash.length > 1) { try { $(location.hash)?.scrollIntoView(); } catch {} }
   (window.requestIdleCallback || (f => setTimeout(f, 600)))(live);

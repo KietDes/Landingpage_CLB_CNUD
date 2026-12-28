@@ -53,6 +53,9 @@ jobs:
         run: |
           mkdir _site
           cp -r index.html styles.css app.js assets data _site/
+          # Mã phiên bản giúp trình duyệt luôn tải đúng CSS và JS của lần xuất bản này
+          v=$(cat styles.css app.js | sha1sum | cut -c1-8)
+          sed -i "s/href=\"styles.css\"/href=\"styles.css?v=$v\"/; s/src=\"app.js\"/src=\"app.js?v=$v\"/" _site/index.html
       - uses: actions/configure-pages@v6
         if: github.event_name != 'schedule' || steps.luu.outputs.doi == 'co'
       - uses: actions/upload-pages-artifact@v5
