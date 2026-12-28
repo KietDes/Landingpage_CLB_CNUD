@@ -118,12 +118,17 @@ function rConfig() {
   $('#direct').href = mapLink();
   const li = (ic, node) => el('li', {}, icon(ic), node), tel = cfg('dien_thoai', '094 673 41 11'), fb = safe(cfg('facebook', 'https://www.facebook.com/lhub304'));
   $('#zalo-so').textContent = tel;
-  const list = face => [
-    li('pin', el('a', { href: mapLink(), target: '_blank', rel: 'noopener' }, cfg('dia_chi'))),
-    li('phone', el('a', { href: 'tel:' + tel.replace(/[^\d+]/g, '') }, tel)),
-    cfg('email') && li('mail', el('a', { href: 'mailto:' + cfg('email') }, cfg('email'))),
-    face && fb && li('fb', el('a', { href: fb, target: '_blank', rel: 'noopener' }, cfg('facebook_ten', 'facebook.com/lhub304')))].filter(Boolean);
-  $('#contact').replaceChildren(...list(true)); $('#f-contact').replaceChildren(...list(false));
+  const call = 'tel:' + tel.replace(/[^\d+]/g, ''), mail = cfg('email'), out = { target: '_blank', rel: 'noopener' };
+  $('#f-contact').replaceChildren(...[
+    li('pin', el('a', { href: mapLink(), ...out }, cfg('dia_chi'))),
+    li('phone', el('a', { href: call }, tel)),
+    mail && li('mail', el('a', { href: 'mailto:' + mail }, mail))].filter(Boolean));
+  const go = (ic, text, href, name, x = {}) => el('li', {}, el('a', { class: 'btn soft', href, title: name, 'aria-label': text + (name === text ? '' : ', ' + name), ...x }, icon(ic), text));
+  $('#contact').replaceChildren(...[
+    go('phone', 'Gọi điện', call, tel),
+    go('chat', 'Nhắn Zalo', zalo(), tel, out),
+    mail && go('mail', 'Gửi email', 'mailto:' + mail, mail),
+    fb && go('fb', 'Facebook', fb, cfg('facebook_ten', 'facebook.com/lhub304'), out)].filter(Boolean));
   rAwards(); rChannels(); $('#nam').textContent = Math.max(2026, new Date().getFullYear());
 }
 /* kênh: mỗi ô nhận một link, hoặc nhiều dòng dạng "Tên kênh https://..." */
@@ -144,7 +149,7 @@ setInterval(() => {
   const L = $$('#awards li'); if (L.length < 2 || document.hidden || $('#proof').matches(':hover') || scrollY > innerHeight) return;
   L.forEach(n => n.classList.remove('out')); L[awAt].classList.replace('on', 'out'); awAt = (awAt + 1) % L.length; L[awAt].classList.add('on');
 }, 2000);
-const iconFor = t => { t = norm(t); return /iot|nhung/.test(t) ? 'iot' : /3d/.test(t) ? '3d' : /robot|^ai/.test(t) ? 'robot' : /laptrinh|phanmem|web/.test(t) ? 'code' : /truyenthong|media/.test(t) ? 'cam' : 'team'; };
+const iconFor = t => { t = norm(t); return /iot|nhung/.test(t) ? 'iot' : /3d/.test(t) ? '3d' : /robot|^ai/.test(t) ? 'robot' : /laptrinh|phanmem|web/.test(t) ? 'code' : /truyenthong|media/.test(t) ? 'cam' : /trainghiem/.test(t) ? 'cup' : /phanvan|chuaro/.test(t) ? 'chat' : 'team'; };
 function rPeople() {
   const box = $('#people'), P = rows('NhanSu'), lvl = r => { const v = norm(r.vitri); return v.includes('covan') || v.includes('donghanh') ? 0 : v.includes('truongnhom') ? 3 : v.includes('pho') ? 2 : 1; };
   $('#advisor').replaceChildren(...P.filter(r => !lvl(r)).map(r => el('div', { class: 'advisor' }, safe(r.anh) ? el('img', { class: 'ava', src: direct(r.anh), alt: '', loading: 'lazy', referrerpolicy: 'no-referrer' }) : el('span', { class: 'ico' }, icon('team')), el('p', { class: 'role' }, r.vitri), el('h3', {}, r.hovaten), r.nhiemvu && el('p', {}, r.nhiemvu))));
@@ -305,10 +310,26 @@ belt.addEventListener('scroll', () => { if (beltW && belt.scrollLeft >= belt.scr
 $('#pt-prev').onclick = () => { beltHold = Date.now(); beltGo(-1); }; $('#pt-next').onclick = () => { beltHold = Date.now(); beltGo(1); };
 let beltSeen = false; setInterval(() => { if (!beltSeen || !beltW || document.hidden || lb.open || belt.matches(':hover') || belt.contains(document.activeElement) || Date.now() - beltHold < 3000) return; beltGo(1); }, 3000);
 function rCriteria() { $('#criteria').replaceChildren(...rows('TieuChi').map(r => el('article', { class: 'w3' }, el('p', { class: 't', 'aria-hidden': 'true' }, String(r.chulon || '').replace(/\s*\n\s*/g, ' '), el('i', {}, r.chudoc)), el('h3', {}, r.tieuchi), el('p', {}, r.giaithich)))); }
+let pickAt;
+function countPicks() {
+  $$('#picks button.field').forEach(x => { const n = $$('#picks .want').filter(w => w.dataset.g === x.dataset.g).flatMap(w => $$('input:checked', w)).length, b = $('b', x); b.hidden = !n; b.textContent = n; });
+  const all = $$('#picks input:checked').map(i => i.value); $('#picked').textContent = all.length ? 'Đã chọn: ' + all.join(', ') : 'Chưa chọn việc nào';
+}
+$('#picks').addEventListener('change', countPicks); $('#join-form').addEventListener('reset', () => setTimeout(countPicks));
 function rForm() {
   let G = rows('GoiY').filter(r => r.goiy); if (!G.length) G = rows('NhanSu').filter(r => norm(r.vitri).includes('truongnhom') && r.nhom).map(r => ({ nhom: '', goiy: r.nhom }));
   const was = $$('#picks input:checked').map(i => i.value), names = [...new Set(G.map(r => r.nhom || ''))];
-  $('#picks').replaceChildren(...names.map(n => el('div', { class: 'want', role: 'group', 'aria-label': n || null }, n && el('h4', {}, n), el('div', { class: 'picks' }, G.filter(r => (r.nhom || '') === n).flatMap(r => r.goiy.split(/\s*[;\n]\s*/)).filter(Boolean).map(t => el('label', {}, el('input', { type: 'checkbox', name: 'team', value: t, checked: was.includes(t) }), el('span', {}, t)))))));
+  const of = n => G.filter(r => (r.nhom || '') === n).flatMap(r => r.goiy.split(/\s*[;\n]\s*/)).filter(Boolean), box = t => el('input', { type: 'checkbox', name: 'team', value: t, checked: was.includes(t) });
+  const many = names.filter(n => of(n).length > 1), tabbed = names.length > 1; if (!many.includes(pickAt)) pickAt = many[0];
+  const open = n => { pickAt = n; $$('#picks .want').forEach(w => { w.hidden = w.dataset.g !== n; }); $$('#picks button.field').forEach(x => x.setAttribute('aria-expanded', x.dataset.g === n)); };
+  /* mỗi nhóm một ô, bấm vào mới mở các việc của nhóm; nhóm chỉ có một việc thì ô đó là ô chọn luôn */
+  $('#picks').replaceChildren(...[
+    tabbed && el('div', { class: 'fields' }, names.map((n, i) => of(n).length > 1
+      ? el('button', { type: 'button', class: 'field', 'data-g': n, 'aria-controls': 'want-' + i, onclick: () => open(n) }, icon(iconFor(n)), el('span', {}, n || 'Khác'), el('b', { hidden: true }))
+      : el('label', { class: 'field' }, box(of(n)[0]), icon(iconFor(n)), el('span', {}, of(n)[0])))),
+    ...names.filter(n => !tabbed || of(n).length > 1).map(n => el('div', { class: 'want', id: 'want-' + names.indexOf(n), 'data-g': n, role: 'group', 'aria-label': n || null }, el('div', { class: 'picks' }, of(n).map(t => el('label', {}, box(t), el('span', {}, t)))))),
+    el('p', { class: 'picked', id: 'picked', 'aria-live': 'polite' })].filter(Boolean));
+  if (tabbed) open(pickAt); countPicks();
   const v = src.forms?.dangky?.xem; $('#gform').hidden = !v; if (v) $('#gform').href = v;
 }
 function rFaq() {
@@ -377,27 +398,58 @@ async function send(form, data) {
   try { await fetch(f.gui, { method: 'POST', mode: 'no-cors', body, signal: stop.signal }); } finally { clearTimeout(t); }
 }
 const bot = f => f.elements.lab_trong.value; // ô ẩn, người thật không thấy nên không điền
-function fail(box, msg, field) { box.textContent = msg; box.hidden = false; if (field) { field.classList.add('bad'); field.focus(); field.addEventListener('input', () => field.classList.remove('bad'), { once: true }); } }
-$('#join-form').addEventListener('submit', async e => {
-  e.preventDefault(); const f = e.target, err = $('#join-err'), b = $('button[type=submit]', f); err.hidden = true; $$('.bad', f).forEach(n => n.classList.remove('bad'));
-  const v = n => f.elements[n].value.trim(), team = $$('input[name=team]:checked', f).map(i => i.value);
-  if (v('name').length < 2) return fail(err, 'Bạn chưa điền họ và tên.', f.elements.name);
-  if (v('phone').replace(/\D/g, '').length < 9) return fail(err, 'Số điện thoại cần ít nhất 9 chữ số.', f.elements.phone);
-  if (v('email') && !/^\S+@\S+\.\S+$/.test(v('email'))) return fail(err, 'Email chưa đúng dạng, ví dụ ten@gmail.com.', f.elements.email);
-  if (!v('class')) return fail(err, 'Bạn chưa điền lớp.', f.elements.class);
-  if (!v('khoa')) return fail(err, 'Bạn chưa điền khoa.', f.elements.khoa);
-  const cccd = v('cccd').replace(/[\s.-]/g, ''), stk = v('stk').replace(/[\s.-]/g, ''), nh = v('nganhang');
-  if (cccd && !/^\d{12}$/.test(cccd)) return fail(err, 'Số căn cước công dân cần đủ 12 chữ số.', f.elements.cccd);
-  if (stk && !/^[a-z0-9]{4,20}$/i.test(stk)) return fail(err, 'Số tài khoản chỉ gồm chữ và số, từ 4 đến 20 ký tự.', f.elements.stk);
-  if (stk && !nh) return fail(err, 'Bạn điền thêm tên ngân hàng của số tài khoản này.', f.elements.nganhang);
-  if (nh && !stk) return fail(err, 'Bạn điền thêm số tài khoản, hoặc để trống cả hai ô ngân hàng.', f.elements.stk);
-  if (!team.length) return fail(err, 'Bạn chọn ít nhất một việc bạn thích, hoặc chọn "Chưa rõ, muốn thử trước".');
-  if (bot(f)) return fail(err, 'Trình duyệt đã tự điền một ô ẩn. Bạn tải lại trang rồi gửi lại giúp Lab.');
-  b.disabled = true; b.textContent = 'Đang gửi';
-  try { await send('dangky', { name: v('name'), phone: v('phone'), email: v('email'), class: v('class'), khoa: v('khoa'), cccd, stk, nganhang: nh, team, why: v('why') }); f.hidden = true; const d = $('#join-done'); d.hidden = false; d.focus(); f.reset(); }
-  catch { fail(err, 'Chưa gửi được. Bạn kiểm tra mạng rồi bấm gửi lại, hoặc nhắn Zalo ' + cfg('dien_thoai', '094 673 41 11') + '.'); }
-  b.disabled = false; b.textContent = 'Gửi đăng ký';
+function fail(box, msg, field) { $$('.bad', box.closest('form')).forEach(n => n.classList.remove('bad')); box.textContent = msg; box.hidden = false; if (field) { field.classList.add('bad'); field.focus(); field.addEventListener('input', () => field.classList.remove('bad'), { once: true }); } }
+/* đăng ký theo ba bước: xong bước nào mới mở bước kế, quay lại không mất chữ đã điền */
+const jf = $('#join-form'), jErr = $('#join-err'), jNext = $('#j-next'), jv = n => jf.elements[n].value.trim(), tight = n => jv(n).replace(/[\s.-]/g, ''), jTeam = () => $$('input[name=team]:checked', jf).map(i => i.value);
+let step = 1, reach = 1;
+const jCheck = {
+  1: () => jv('name').length < 2 ? ['Bạn chưa điền họ và tên.', 'name']
+    : jv('phone').replace(/\D/g, '').length < 9 ? ['Số điện thoại cần ít nhất 9 chữ số.', 'phone']
+    : !jv('class') ? ['Bạn chưa điền lớp.', 'class']
+    : !jv('khoa') ? ['Bạn chưa điền khoa.', 'khoa']
+    : jv('email') && !/^\S+@\S+\.\S+$/.test(jv('email')) ? ['Email chưa đúng dạng, ví dụ ten@gmail.com.', 'email'] : null,
+  2: () => jTeam().length ? null : ['Bạn chọn ít nhất một việc bạn thích, hoặc chọn "Chưa rõ, muốn thử trước".'],
+  3: () => tight('cccd') && !/^\d{12}$/.test(tight('cccd')) ? ['Số căn cước công dân cần đủ 12 chữ số.', 'cccd']
+    : tight('stk') && !/^[a-z0-9]{4,20}$/i.test(tight('stk')) ? ['Số tài khoản chỉ gồm chữ và số, từ 4 đến 20 ký tự.', 'stk']
+    : tight('stk') && !jv('nganhang') ? ['Bạn điền thêm tên ngân hàng của số tài khoản này.', 'nganhang']
+    : jv('nganhang') && !tight('stk') ? ['Bạn điền thêm số tài khoản, hoặc để trống cả hai ô ngân hàng.', 'stk'] : null
+};
+function showStep(n, move = true) {
+  step = n; reach = Math.max(reach, n); jErr.hidden = true; $$('.bad', jf).forEach(x => x.classList.remove('bad'));
+  $$('.step', jf).forEach(s => { s.hidden = +s.dataset.step !== n; });
+  $$('#steps button').forEach(b => { const k = +b.dataset.to; b.disabled = k > reach; b.classList.toggle('past', k < n); b[k === n ? 'setAttribute' : 'removeAttribute']('aria-current', 'step'); $('i', b).replaceChildren(k < n ? icon('check') : String(k)); });
+  $('#j-back').hidden = n === 1; jNext.textContent = n === 3 ? 'Gửi đăng ký' : 'Tiếp tục';
+  if (move) { $('#st-' + n).focus({ preventScroll: true }); toCard(jf); }
+}
+/* chỉ cuộn khi đầu thẻ đang nằm ngoài màn hình */
+function toCard(c) { const y = c.getBoundingClientRect().top; if (y < 76 || y > innerHeight * .6) scrollTo({ top: scrollY + y - 88, behavior: calm() ? 'auto' : 'smooth' }); }
+function goStep(n) { for (let k = Math.min(step, n); k < n; k++) { const bad = jCheck[k](); if (bad) { if (k !== step) showStep(k); fail(jErr, bad[0], jf.elements[bad[1]]); return false; } } showStep(n); return true; }
+$$('#steps button').forEach(b => { b.onclick = () => +b.dataset.to !== step && goStep(+b.dataset.to); });
+$('#j-back').onclick = () => showStep(step - 1);
+function cheer(name, phone, team) {
+  const d = $('#join-done'); jf.hidden = true; d.hidden = false;
+  $('#done-t').textContent = 'Chúc mừng ' + name + '!'; $('#done-p').textContent = 'Đăng ký của bạn đã được gửi đến T&A Lab. Ban chủ nhiệm sẽ liên hệ với bạn qua số ' + phone + '.';
+  $('#done-picks').replaceChildren(...team.map(t => el('li', {}, t)));
+  $$('.bit', d).forEach(b => b.remove());
+  const still = calm(), thin = innerWidth <= 600; /* máy tắt chuyển động thì giấy màu đứng yên quanh robot */
+  for (let i = 0; i < (still ? 22 : 46); i++) {
+    const b = el('i', { class: 'bit' + (still ? ' still' : ''), 'aria-hidden': 'true' }), r = Math.random;
+    b.style.cssText = still ? `left:${r() * (thin ? 94 : 34)}%;top:${thin ? 'auto' : r() * 62 + '%'};bottom:${thin ? r() * 180 + 'px' : 'auto'};transform:rotate(${r() * 180}deg);background:var(--c${i % 4})` : `left:${r() * 100}%;--x:${r() * 120 - 60}px;--r:${r() * 900 - 450}deg;animation-delay:${r() * .7}s;animation-duration:${1.8 + r() * 1.4}s;background:var(--c${i % 4})`;
+    if (!still) b.onanimationend = () => b.remove(); d.prepend(b);
+  }
+  d.focus({ preventScroll: true }); toCard(d);
+}
+$('#done-again').onclick = () => { $('#join-done').hidden = true; jf.hidden = false; reach = 1; showStep(1); };
+jf.addEventListener('submit', async e => {
+  e.preventDefault(); if (jNext.disabled) return; if (step < 3) return goStep(step + 1);
+  const at = [1, 2, 3].find(k => jCheck[k]()); if (at) { const bad = jCheck[at](); if (at !== step) showStep(at); return fail(jErr, bad[0], jf.elements[bad[1]]); }
+  jErr.hidden = true; if (bot(jf)) return fail(jErr, 'Trình duyệt đã tự điền một ô ẩn. Bạn tải lại trang rồi gửi lại giúp Lab.');
+  const team = jTeam(), name = jv('name'), phone = jv('phone'); jNext.disabled = true; jNext.textContent = 'Đang gửi';
+  try { await send('dangky', { name, phone, email: jv('email'), class: jv('class'), khoa: jv('khoa'), cccd: tight('cccd'), stk: tight('stk'), nganhang: jv('nganhang'), team, why: jv('why') }); jf.reset(); cheer(name, phone, team); }
+  catch { fail(jErr, 'Chưa gửi được. Bạn kiểm tra mạng rồi bấm gửi lại, hoặc nhắn Zalo ' + cfg('dien_thoai', '094 673 41 11') + '.'); }
+  jNext.disabled = false; jNext.textContent = 'Gửi đăng ký';
 });
+showStep(1, false);
 $('#fb-form').addEventListener('submit', async e => {
   e.preventDefault(); const f = e.target, err = $('#fb-err'), b = $('button[type=submit]', f), m = f.elements.msg.value.trim(); err.hidden = true;
   if (m.length < 6) return fail(err, 'Bạn viết thêm vài chữ để Lab hiểu cần sửa gì.', f.elements.msg);

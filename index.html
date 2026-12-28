@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>T&amp;A Lab | CLB Công nghệ và Ứng dụng, Đại học Lạc Hồng</title>
-<meta name="description" content="T&A Lab là câu lạc bộ công nghệ của Khoa Công nghệ Thông tin, Trường Đại học Lạc Hồng. Sinh viên học AI, robot, IoT, in 3D và lập trình qua dự án thật.">
+<meta name="description" content="T&A Lab là câu lạc bộ công nghệ của Khoa Công nghệ Thông tin, Trường Đại học Lạc Hồng. Sinh viên học AI, robot, IoT, in 3D, lập trình và truyền thông qua dự án thật.">
 <meta name="theme-color" content="#DCE9FD">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="vi_VN">
@@ -54,6 +54,7 @@ if(!t)t=matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';d.datas
     <g id="i-chat"><path d="M12 4.500c5 0 8.500 3.100 8.500 7.200s-3.500 7.200-8.500 7.200c-1 0-2-.1-2.900-.4L5 20.200l.9-3.500c-1.500-1.300-2.400-3-2.400-5 0-4.100 3.500-7.200 8.500-7.200Z"/><path d="M8.700 11.700h.01M12 11.700h.01M15.300 11.700h.01"/></g>
     <g id="i-pen"><path d="M4.500 19.500l.8-4L16 4.800a1.900 1.900 0 0 1 2.700 0l.5.5a1.900 1.900 0 0 1 0 2.700L8.500 18.700ZM14.300 6.500l3.200 3.200"/></g>
     <g id="i-join"><circle cx="10" cy="8" r="3.500"/><path d="M3.800 19.500c.4-3.900 2.800-6 6.200-6 1.300 0 2.400.3 3.400.8M18 14v6M15 17h6"/></g>
+    <g id="i-check"><path d="M5 12.500l4.500 4.500L19 7.500"/></g>
     <g id="i-down"><path d="M6 9.500l6 6 6-6"/></g>
     <g id="i-yt"><rect x="3" y="6" width="18" height="12.500" rx="3.500"/><path d="M10.300 9.500v5.500l4.500-2.750Z" fill="currentColor"/></g>
     <g id="i-ig"><rect x="4" y="4" width="16" height="16" rx="4.500"/><circle cx="12" cy="12" r="3.700"/><path d="M16.400 7.600h.01"/></g>
@@ -96,7 +97,7 @@ if(!t)t=matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';d.datas
   <div class="hero-in">
     <div class="hero-text">
       <h1 data-cfg="tieu_de">Câu lạc bộ Công nghệ và Ứng dụng</h1>
-      <p class="lead" data-cfg="mo_ta_ngan">T&amp;A Lab của Khoa Công nghệ Thông tin, Đại học Lạc Hồng. Ở đây sinh viên học AI, robot, IoT, in 3D và lập trình bằng cách làm ra sản phẩm thật.</p>
+      <p class="lead" data-cfg="mo_ta_ngan">T&amp;A Lab của Khoa Công nghệ Thông tin, Đại học Lạc Hồng. Ở đây sinh viên học AI, robot, IoT, in 3D, lập trình và truyền thông bằng cách làm ra sản phẩm thật.</p>
       <p class="cta"><a class="btn" href="#dang-ky" data-cfg="nut_chinh">Đăng ký tham gia</a><a class="btn ghost" href="#du-an" data-cfg="nut_phu">Xem dự án</a></p>
       <div class="proof" id="proof"><span class="cup" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24"><use href="#i-cup"/></svg></span><ul id="awards"><li class="on">Giải Nhất VietFuture Awards 2025</li></ul></div>
     </div>
@@ -190,22 +191,44 @@ if(!t)t=matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';d.datas
       <figure class="join-pic"><img src="assets/img/truyen-hinh-800.webp" srcset="assets/img/truyen-hinh-800.webp 800w, assets/img/truyen-hinh.webp 1440w" sizes="340px" width="1440" height="960" loading="lazy" alt="Thành viên T&amp;A Lab tại phòng B304"></figure>
     </div>
     <form class="form" id="join-form" novalidate>
-      <div class="f half"><label for="j-name">Họ và tên</label><input id="j-name" name="name" autocomplete="name" required maxlength="80"></div>
-      <div class="f half"><label for="j-phone">Điện thoại hoặc Zalo</label><input id="j-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required maxlength="20"></div>
-      <div class="f half"><label for="j-class">Lớp</label><input id="j-class" name="class" required maxlength="40" placeholder="Ví dụ: 24CT111"></div>
-      <div class="f half"><label for="j-khoa">Khoa</label><input id="j-khoa" name="khoa" required maxlength="80" placeholder="Ví dụ: Công nghệ Thông tin"></div>
-      <div class="f half"><label for="j-email">Email <span>(không bắt buộc)</span></label><input id="j-email" name="email" type="email" autocomplete="email" maxlength="120"></div>
-      <div class="f half"><label for="j-cccd">Số căn cước công dân <span>(không bắt buộc)</span></label><input id="j-cccd" name="cccd" inputmode="numeric" autocomplete="off" maxlength="16" placeholder="12 chữ số"></div>
-      <div class="f half"><label for="j-stk">Số tài khoản ngân hàng <span>(không bắt buộc)</span></label><input id="j-stk" name="stk" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="30"></div>
-      <div class="f half"><label for="j-nh">Ngân hàng <span>(không bắt buộc)</span></label><input id="j-nh" name="nganhang" list="ds-nh" autocomplete="off" maxlength="60" placeholder="Ví dụ: Vietcombank"><datalist id="ds-nh"><option value="Vietcombank"><option value="VietinBank"><option value="BIDV"><option value="Agribank"><option value="MB Bank"><option value="Techcombank"><option value="ACB"><option value="VPBank"><option value="TPBank"><option value="Sacombank"><option value="HDBank"><option value="VIB"><option value="SHB"><option value="OCB"><option value="MSB"><option value="SeABank"><option value="Eximbank"><option value="Nam A Bank"><option value="LPBank"><option value="KienlongBank"></datalist></div>
-      <fieldset class="f wants"><legend>Bạn thích làm gì? <span>(chọn bao nhiêu cũng được)</span></legend><div id="picks"></div></fieldset>
-      <div class="f"><label for="j-why">Điều khác bạn muốn nói <span>(không bắt buộc)</span></label><textarea id="j-why" name="why" rows="3" maxlength="800"></textarea></div>
+      <ol class="steps" id="steps" aria-label="Ba bước đăng ký">
+        <li><button type="button" data-to="1"><i>1</i><span>Thông tin</span></button></li>
+        <li><button type="button" data-to="2"><i>2</i><span>Sở thích</span></button></li>
+        <li><button type="button" data-to="3"><i>3</i><span>Bổ sung</span></button></li>
+      </ol>
+      <div class="step" data-step="1" role="group" aria-labelledby="st-1">
+        <div class="step-h"><h3 id="st-1" tabindex="-1">Bạn là ai?</h3><p>Để ban chủ nhiệm biết cách liên hệ với bạn.</p></div>
+          <div class="f half"><label for="j-name">Họ và tên</label><input id="j-name" name="name" autocomplete="name" required maxlength="80"></div>
+          <div class="f half"><label for="j-phone">Điện thoại hoặc Zalo</label><input id="j-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required maxlength="20"></div>
+          <div class="f half"><label for="j-class">Lớp</label><input id="j-class" name="class" required maxlength="40" placeholder="Ví dụ: 24CT111"></div>
+          <div class="f half"><label for="j-khoa">Khoa</label><input id="j-khoa" name="khoa" required maxlength="80" placeholder="Ví dụ: Công nghệ Thông tin"></div>
+          <div class="f"><label for="j-email">Email <span>(không bắt buộc)</span></label><input id="j-email" name="email" type="email" autocomplete="email" maxlength="120"></div>
+      </div>
+      <div class="step" data-step="2" role="group" aria-labelledby="st-2" hidden>
+        <div class="step-h"><h3 id="st-2" tabindex="-1">Bạn thích làm gì?</h3><p>Mở từng nhóm rồi chọn việc bạn muốn thử, bao nhiêu cũng được.</p></div>
+        <div class="f wants" id="picks"></div>
+      </div>
+      <div class="step" data-step="3" role="group" aria-labelledby="st-3" hidden>
+        <div class="step-h"><h3 id="st-3" tabindex="-1">Thông tin bổ sung</h3><p>Chưa tiện thì để trống cả bước này rồi bấm gửi.</p></div>
+          <div class="f"><label for="j-cccd">Số căn cước công dân</label><input id="j-cccd" name="cccd" inputmode="numeric" autocomplete="off" maxlength="16" placeholder="12 chữ số"></div>
+          <div class="f half"><label for="j-stk">Số tài khoản ngân hàng</label><input id="j-stk" name="stk" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="30"></div>
+          <div class="f half"><label for="j-nh">Ngân hàng</label><input id="j-nh" name="nganhang" list="ds-nh" autocomplete="off" maxlength="60" placeholder="Ví dụ: Vietcombank"><datalist id="ds-nh"><option value="Vietcombank"><option value="VietinBank"><option value="BIDV"><option value="Agribank"><option value="MB Bank"><option value="Techcombank"><option value="ACB"><option value="VPBank"><option value="TPBank"><option value="Sacombank"><option value="HDBank"><option value="VIB"><option value="SHB"><option value="OCB"><option value="MSB"><option value="SeABank"><option value="Eximbank"><option value="Nam A Bank"><option value="LPBank"><option value="KienlongBank"></datalist></div>
+          <div class="f"><label for="j-why">Điều khác bạn muốn nói</label><textarea id="j-why" name="why" rows="3" maxlength="800"></textarea></div>
+      </div>
       <div class="hp" aria-hidden="true"><label>Để trống ô này<input name="lab_trong" tabindex="-1" autocomplete="off"></label></div>
       <p class="err" id="join-err" role="alert" hidden></p>
-      <button class="btn yellow" type="submit">Gửi đăng ký</button>
-      <p class="fine">Thông tin bạn gửi chỉ quản trị viên của Lab xem, không hiển thị công khai. Số căn cước và tài khoản ngân hàng có thể để trống. <a id="gform" href="#" target="_blank" rel="noopener" hidden>Mở bằng Google Form</a></p>
+      <div class="step-nav"><button class="btn ghost" type="button" id="j-back" hidden>Quay lại</button><button class="btn yellow" type="submit" id="j-next">Tiếp tục</button></div>
+      <p class="fine">Thông tin bạn gửi chỉ quản trị viên của Lab xem, không hiển thị công khai. <a id="gform" href="#" target="_blank" rel="noopener" hidden>Mở bằng Google Form</a></p>
     </form>
-    <div class="done" id="join-done" hidden tabindex="-1"><h3>Đã gửi đăng ký</h3><p>Cảm ơn bạn. Nếu cần gấp, hãy nhắn Zalo cho Lab.</p><a class="btn yellow" data-zalo target="_blank" rel="noopener" href="https://zalo.me/0946734111">Nhắn Zalo</a></div>
+    <div class="done" id="join-done" hidden tabindex="-1" aria-labelledby="done-t">
+      <div class="cheer" aria-hidden="true"><img src="assets/img/robot-cruzr-520.webp" width="440" height="801" loading="lazy" alt=""><svg viewBox="0 0 700 1275"><ellipse cx="339" cy="202" rx="170" ry="150" fill="#0A1020"/><path d="M240 214q35-62 70 0M368 214q35-62 70 0M292 262q47 44 94 0"/></svg></div>
+      <div class="done-tx">
+        <h3 id="done-t">Chúc mừng bạn!</h3>
+        <p id="done-p">Đăng ký của bạn đã được gửi đến T&amp;A Lab.</p>
+        <ul class="done-picks" id="done-picks"></ul>
+        <p class="done-go"><a class="btn yellow" data-zalo target="_blank" rel="noopener" href="https://zalo.me/0946734111">Nhắn Zalo cho Lab</a><button class="btn ghost" type="button" id="done-again">Đăng ký thêm người khác</button></p>
+      </div>
+    </div>
   </div>
 </section>
 <section class="visit" id="lien-he">
@@ -213,8 +236,9 @@ if(!t)t=matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';d.datas
   <div class="wrap visit-in">
     <div class="visit-card">
       <h2 data-cfg="lien_he_tieu_de">Ghé phòng Lab</h2>
-      <ul class="contact" id="contact"></ul>
+      <p class="addr"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-pin"/></svg><span data-cfg="dia_chi">Phòng B304, Trường Đại học Lạc Hồng, số 10 Huỳnh Văn Nghệ, phường Trấn Biên, Đồng Nai</span></p>
       <a class="btn" id="direct" target="_blank" rel="noopener" href="https://maps.app.goo.gl/UbZzpaVaMZdtdH2r5">Mở Google Maps</a>
+      <ul class="contact" id="contact"></ul>
     </div>
   </div>
 </section>
@@ -228,7 +252,7 @@ if(!t)t=matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';d.datas
     <nav aria-label="Liên kết cuối trang"><h3>Khám phá</h3><ul><li><a href="#gioi-thieu">Giới thiệu</a></li><li><a href="#doi-ngu">Đội ngũ</a></li><li><a href="#su-kien">Sự kiện</a></li><li><a href="#du-an">Dự án</a></li><li><a href="#hinh-anh">Hình ảnh</a></li><li><a href="#dang-ky">Đăng ký tham gia</a></li></ul></nav>
     <div><h3>Liên hệ</h3><ul id="f-contact"></ul></div>
   </div>
-  <div class="wrap foot-end"><p>© <span id="nam">2026</span> T&amp;A Lab, Trường Đại học Lạc Hồng</p><a href="https://github.com/KietDes/Landingpage_CLB_CNUD#ghi-nguồn" target="_blank" rel="noopener">Nguồn tư liệu</a></div>
+  <div class="wrap foot-end"><p>© <span id="nam">2026</span> T&amp;A Lab, Trường Đại học Lạc Hồng</p></div>
 </footer>
 
 <div class="chat" id="chat">

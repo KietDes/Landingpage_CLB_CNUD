@@ -10,7 +10,7 @@
    {
     "nhom": "Đầu trang",
     "muc": "Mô tả ngắn",
-    "noidung": "T&A Lab của Khoa Công nghệ Thông tin, Đại học Lạc Hồng. Ở đây sinh viên học AI, robot, IoT, in 3D và lập trình bằng cách làm ra sản phẩm thật.",
+    "noidung": "T&A Lab của Khoa Công nghệ Thông tin, Đại học Lạc Hồng. Ở đây sinh viên học AI, robot, IoT, in 3D, lập trình và truyền thông bằng cách làm ra sản phẩm thật.",
     "ma": "mo_ta_ngan"
    },
    {
@@ -241,7 +241,7 @@
     "hienthi": "Hiện",
     "vitri": "Cố vấn câu lạc bộ",
     "nhom": "",
-    "hovaten": "ThS. Nguyễn Minh Sơn",
+    "hovaten": "Thầy Nguyễn Minh Sơn",
     "nhiemvu": "Phó Trưởng khoa Công nghệ Thông tin",
     "anh": "",
     "linkcanhan": ""
@@ -250,7 +250,7 @@
     "hienthi": "Hiện",
     "vitri": "Chủ nhiệm",
     "nhom": "",
-    "hovaten": "Phan Thị Hường",
+    "hovaten": "Cô Phan Thị Hường",
     "nhiemvu": "Định hướng hoạt động, đại diện CLB làm việc với Khoa và đối tác.",
     "anh": "",
     "linkcanhan": ""
@@ -259,7 +259,7 @@
     "hienthi": "Hiện",
     "vitri": "Phó chủ nhiệm",
     "nhom": "",
-    "hovaten": "Nguyễn Tuấn Kiệt",
+    "hovaten": "Thầy Nguyễn Tuấn Kiệt",
     "nhiemvu": "Điều phối các nhóm, theo dõi tiến độ dự án và chăm lo thành viên.",
     "anh": "",
     "linkcanhan": ""
@@ -325,7 +325,7 @@
     "anh": "assets/img/lens-tap-the.webp, assets/img/lens-chung-ket.webp, assets/img/lens-trao-giai.webp"
    },
    {
-    "hienthi": "Hiện",
+    "hienthi": "Ẩn",
     "noibat": "Không",
     "ngay": "15/12/2026",
     "tensukien": "Cuộc thi Bảo vệ quyền lợi người tiêu dùng",
@@ -1097,7 +1097,7 @@
     "anh": "assets/img/video-ao.webp"
    },
    {
-    "hienthi": "Hiện",
+    "hienthi": "Ẩn",
     "noibat": "Không",
     "nam": "2026",
     "tenduan": "Lời vàng, Hàng thật",
