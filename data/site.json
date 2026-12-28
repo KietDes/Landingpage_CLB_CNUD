@@ -27,7 +27,7 @@
    },
    {
     "nhom": "Đầu trang",
-    "muc": "Thành tích (mỗi dòng một giải, 2 giây đổi một lần)",
+    "muc": "Thành tích",
     "noidung": "Giải Nhất VietFuture Awards 2024 và 2025\nGiải Bạc Global Best M-Gov Award 2026 tại Dubai\nGiải Nhất APEC Innovation toàn quốc 2026\nGlobal Award, Intel AI Global Impact Festival 2025\nGiải Nhất video an toàn giao thông Đồng Nai 2026\nGiải Nhất Dong Nai Solution 2023\nVô địch Vietnam IoT Hackathon 2017",
     "ma": "dong_thanh_tich"
    },
@@ -93,18 +93,6 @@
    },
    {
     "nhom": "Tiêu đề các phần",
-    "muc": "Nơi đã quay",
-    "noidung": "Những nơi đã đến quay",
-    "ma": "dia_diem_tieu_de"
-   },
-   {
-    "nhom": "Tiêu đề các phần",
-    "muc": "Mô tả nơi đã quay",
-    "noidung": "Từ rừng thông Đà Lạt đến đất mũi Cà Mau, đội truyền thông của Lab đã mang máy đi khắp phía Nam.",
-    "ma": "dia_diem_mo_ta"
-   },
-   {
-    "nhom": "Tiêu đề các phần",
     "muc": "Đối tác",
     "noidung": "Đơn vị đã hợp tác",
     "ma": "doi_tac_tieu_de"
@@ -147,12 +135,6 @@
    },
    {
     "nhom": "Liên hệ",
-    "muc": "Link Google Maps",
-    "noidung": "https://maps.app.goo.gl/UbZzpaVaMZdtdH2r5",
-    "ma": "link_ban_do"
-   },
-   {
-    "nhom": "Liên hệ",
     "muc": "Điện thoại",
     "noidung": "094 673 41 11",
     "ma": "dien_thoai"
@@ -180,6 +162,30 @@
     "muc": "Tên Facebook hiển thị",
     "noidung": "facebook.com/lhub304",
     "ma": "facebook_ten"
+   },
+   {
+    "nhom": "Nhạc nền",
+    "muc": "Bật hoặc tắt",
+    "noidung": "Bật",
+    "ma": "nhac_nen"
+   },
+   {
+    "nhom": "Nhạc nền",
+    "muc": "Âm lượng (0 đến 100)",
+    "noidung": "35",
+    "ma": "nhac_am_luong"
+   },
+   {
+    "nhom": "Khác",
+    "muc": "Lời chào trong chat",
+    "noidung": "Chào bạn! Lab giúp được gì cho bạn?",
+    "ma": "chat_chao"
+   },
+   {
+    "nhom": "Khác",
+    "muc": "Chân trang",
+    "noidung": "Câu lạc bộ Công nghệ và Ứng dụng, Khoa Công nghệ Thông tin, Trường Đại học Lạc Hồng.",
+    "ma": "chan_trang"
    },
    {
     "nhom": "Kênh đã làm",
@@ -212,28 +218,22 @@
     "ma": "kenh_tiktok"
    },
    {
-    "nhom": "Nhạc nền",
-    "muc": "Bật hoặc tắt",
-    "noidung": "Bật",
-    "ma": "nhac_nen"
+    "nhom": "Nơi đã quay",
+    "muc": "Tiêu đề",
+    "noidung": "Những nơi đã đến quay",
+    "ma": "dia_diem_tieu_de"
    },
    {
-    "nhom": "Nhạc nền",
-    "muc": "Âm lượng (0 đến 100)",
-    "noidung": "35",
-    "ma": "nhac_am_luong"
+    "nhom": "Nơi đã quay",
+    "muc": "Mô tả",
+    "noidung": "Từ rừng thông Đà Lạt đến đất mũi Cà Mau, đội truyền thông của Lab đã mang máy đi khắp phía Nam.",
+    "ma": "dia_diem_mo_ta"
    },
    {
-    "nhom": "Khác",
-    "muc": "Lời chào trong chat",
-    "noidung": "Chào bạn! Lab giúp được gì cho bạn?",
-    "ma": "chat_chao"
-   },
-   {
-    "nhom": "Khác",
-    "muc": "Chân trang",
-    "noidung": "Câu lạc bộ Công nghệ và Ứng dụng, Khoa Công nghệ Thông tin, Trường Đại học Lạc Hồng.",
-    "ma": "chan_trang"
+    "nhom": "Vị trí",
+    "muc": "Link Google Maps",
+    "noidung": "https://maps.app.goo.gl/UbZzpaVaMZdtdH2r5",
+    "ma": "link_ban_do"
    }
   ],
   "NhanSu": [
@@ -1768,112 +1768,112 @@
     "tendiadiem": "Phú Yên",
     "toado": "13.0955, 109.3209",
     "mota": "Chuyến đi nhận Giải Ba sáng tạo kỹ thuật, tháng 5/2026.",
-    "anh": "assets/img/fishcounting.webp",
-    "link": ""
+    "link": "",
+    "anh": "assets/img/fishcounting.webp"
    },
    {
     "hienthi": "Hiện",
     "tendiadiem": "Đà Lạt",
     "toado": "11.9404, 108.4583",
     "mota": "",
-    "anh": "",
-    "link": ""
+    "link": "",
+    "anh": ""
    },
    {
     "hienthi": "Hiện",
     "tendiadiem": "Phan Thiết",
     "toado": "10.9289, 108.1021",
     "mota": "Quay kỷ yếu và team building khóa 20, tháng 7/2024.",
-    "anh": "assets/img/phan-thiet.webp, assets/img/phan-thiet-3.webp, assets/img/phan-thiet-4.webp",
-    "link": ""
+    "link": "",
+    "anh": "assets/img/phan-thiet.webp, assets/img/phan-thiet-3.webp, assets/img/phan-thiet-4.webp"
    },
    {
     "hienthi": "Hiện",
     "tendiadiem": "Bình Thuận",
     "toado": "11.2200, 108.6800",
     "mota": "",
-    "anh": "",
-    "link": ""
+    "link": "",
+    "anh": ""
    },
    {
     "hienthi": "Hiện",
     "tendiadiem": "Cần Thơ",
     "toado": "10.0452, 105.7469",
     "mota": "",
-    "anh": "",
-    "link": ""
+    "link": "",
+    "anh": ""
    },
    {
     "hienthi": "Hiện",
     "tendiadiem": "Châu Đốc",
     "toado": "10.7011, 105.1119",
     "mota": "",
-    "anh": "",
-    "link": ""
+    "link": "",
+    "anh": ""
    },
    {
     "hienthi": "Hiện",
     "tendiadiem": "An Giang",
     "toado": "10.3864, 105.4352",
     "mota": "",
-    "anh": "",
-    "link": ""
+    "link": "",
+    "anh": ""
    },
    {
     "hienthi": "Hiện",
     "tendiadiem": "Cà Mau",
     "toado": "9.1769, 105.1524",
     "mota": "",
-    "anh": "",
-    "link": ""
+    "link": "",
+    "anh": ""
    },
    {
     "hienthi": "Hiện",
     "tendiadiem": "Đảo Ó, Trị An",
     "toado": "11.1190, 107.0210",
     "mota": "",
-    "anh": "",
-    "link": ""
+    "link": "",
+    "anh": ""
    },
    {
     "hienthi": "Hiện",
     "tendiadiem": "Vũng Tàu, Phước Hải",
     "toado": "10.3850, 107.1900",
     "mota": "Chuyến đi của đội media ở Phước Hải.",
-    "anh": "assets/img/phuoc-hai.webp, assets/img/phuoc-hai-2.webp, assets/img/phuoc-hai-3.webp",
-    "link": ""
+    "link": "",
+    "anh": "assets/img/phuoc-hai.webp, assets/img/phuoc-hai-2.webp, assets/img/phuoc-hai-3.webp"
    },
    {
     "hienthi": "Hiện",
     "tendiadiem": "Bảo Lộc",
     "toado": "11.5480, 107.8077",
     "mota": "",
-    "anh": "",
-    "link": ""
+    "link": "",
+    "anh": ""
    },
    {
     "hienthi": "Hiện",
     "tendiadiem": "Tây Ninh",
     "toado": "11.3100, 106.0983",
     "mota": "",
-    "anh": "",
-    "link": ""
+    "link": "",
+    "anh": ""
    },
    {
     "hienthi": "Hiện",
     "tendiadiem": "Bình Phước",
     "toado": "11.5349, 106.8832",
     "mota": "Mang robot đến Không gian đổi mới sáng tạo, tháng 10/2026.",
-    "anh": "assets/img/binh-phuoc-3.webp",
-    "link": ""
+    "link": "",
+    "anh": "assets/img/binh-phuoc-3.webp"
    },
    {
     "hienthi": "Hiện",
     "tendiadiem": "TP. Hồ Chí Minh",
     "toado": "10.7769, 106.7009",
     "mota": "Ngày thực tế làm báo cùng Tuổi Trẻ, tháng 9/2026.",
-    "anh": "assets/img/lam-bao.webp, assets/img/lam-bao-2.webp",
-    "link": ""
+    "link": "",
+    "anh": "assets/img/lam-bao.webp, assets/img/lam-bao-2.webp"
    }
   ],
   "GoiY": [
