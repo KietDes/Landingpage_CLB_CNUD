@@ -1,6 +1,6 @@
 {
  "sheet": {
-  "goc": "https://docs.google.com/spreadsheets/d/1ZRHema_N0T1V5SEAYZct4DuY0ItiduqQQXFwtdxxbZA/pub",
+  "goc": "https://docs.google.com/spreadsheets/d/e/2PACX-1vSB9HTFcpqeCqhQBcjlON7FDzeg6MVN0LZ0ffHS4A_SUaUDuCe3n4cxMQS8ZG9i-RIq8tdGahfJuQZa/pub",
   "tab": {
    "CauHinh": 524722159,
    "NhanSu": 1673649728,
@@ -26,6 +26,9 @@
     "class": "entry.1963185009",
     "khoa": "entry.1486774456",
     "email": "entry.365211227",
+    "cccd": "entry.567596003",
+    "stk": "entry.586704104",
+    "nganhang": "entry.1142815895",
     "team": "entry.1124064105",
     "why": "entry.2035830532"
    },

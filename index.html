@@ -194,13 +194,16 @@ if(!t)t=matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';d.datas
       <div class="f half"><label for="j-phone">Điện thoại hoặc Zalo</label><input id="j-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required maxlength="20"></div>
       <div class="f half"><label for="j-class">Lớp</label><input id="j-class" name="class" required maxlength="40" placeholder="Ví dụ: 24CT111"></div>
       <div class="f half"><label for="j-khoa">Khoa</label><input id="j-khoa" name="khoa" required maxlength="80" placeholder="Ví dụ: Công nghệ Thông tin"></div>
-      <div class="f"><label for="j-email">Email <span>(không bắt buộc)</span></label><input id="j-email" name="email" type="email" autocomplete="email" maxlength="120"></div>
+      <div class="f half"><label for="j-email">Email <span>(không bắt buộc)</span></label><input id="j-email" name="email" type="email" autocomplete="email" maxlength="120"></div>
+      <div class="f half"><label for="j-cccd">Số căn cước công dân <span>(không bắt buộc)</span></label><input id="j-cccd" name="cccd" inputmode="numeric" autocomplete="off" maxlength="16" placeholder="12 chữ số"></div>
+      <div class="f half"><label for="j-stk">Số tài khoản ngân hàng <span>(không bắt buộc)</span></label><input id="j-stk" name="stk" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="30"></div>
+      <div class="f half"><label for="j-nh">Ngân hàng <span>(không bắt buộc)</span></label><input id="j-nh" name="nganhang" list="ds-nh" autocomplete="off" maxlength="60" placeholder="Ví dụ: Vietcombank"><datalist id="ds-nh"><option value="Vietcombank"><option value="VietinBank"><option value="BIDV"><option value="Agribank"><option value="MB Bank"><option value="Techcombank"><option value="ACB"><option value="VPBank"><option value="TPBank"><option value="Sacombank"><option value="HDBank"><option value="VIB"><option value="SHB"><option value="OCB"><option value="MSB"><option value="SeABank"><option value="Eximbank"><option value="Nam A Bank"><option value="LPBank"><option value="KienlongBank"></datalist></div>
       <fieldset class="f wants"><legend>Bạn thích làm gì? <span>(chọn bao nhiêu cũng được)</span></legend><div id="picks"></div></fieldset>
       <div class="f"><label for="j-why">Điều khác bạn muốn nói <span>(không bắt buộc)</span></label><textarea id="j-why" name="why" rows="3" maxlength="800"></textarea></div>
       <div class="hp" aria-hidden="true"><label>Để trống ô này<input name="lab_trong" tabindex="-1" autocomplete="off"></label></div>
       <p class="err" id="join-err" role="alert" hidden></p>
       <button class="btn yellow" type="submit">Gửi đăng ký</button>
-      <p class="fine">Thông tin chỉ dùng để liên hệ tuyển thành viên và không hiển thị công khai. <a id="gform" href="#" target="_blank" rel="noopener" hidden>Mở bằng Google Form</a></p>
+      <p class="fine">Thông tin bạn gửi chỉ quản trị viên của Lab xem, không hiển thị công khai. Số căn cước và tài khoản ngân hàng có thể để trống. <a id="gform" href="#" target="_blank" rel="noopener" hidden>Mở bằng Google Form</a></p>
     </form>
     <div class="done" id="join-done" hidden tabindex="-1"><h3>Đã gửi đăng ký</h3><p>Cảm ơn bạn. Nếu cần gấp, hãy nhắn Zalo cho Lab.</p><a class="btn yellow" data-zalo target="_blank" rel="noopener" href="https://zalo.me/0946734111">Nhắn Zalo</a></div>
   </div>

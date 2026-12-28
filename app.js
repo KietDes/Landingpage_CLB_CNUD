@@ -386,10 +386,15 @@ $('#join-form').addEventListener('submit', async e => {
   if (v('email') && !/^\S+@\S+\.\S+$/.test(v('email'))) return fail(err, 'Email chưa đúng dạng, ví dụ ten@gmail.com.', f.elements.email);
   if (!v('class')) return fail(err, 'Bạn chưa điền lớp.', f.elements.class);
   if (!v('khoa')) return fail(err, 'Bạn chưa điền khoa.', f.elements.khoa);
+  const cccd = v('cccd').replace(/[\s.-]/g, ''), stk = v('stk').replace(/[\s.-]/g, ''), nh = v('nganhang');
+  if (cccd && !/^\d{12}$/.test(cccd)) return fail(err, 'Số căn cước công dân cần đủ 12 chữ số.', f.elements.cccd);
+  if (stk && !/^[a-z0-9]{4,20}$/i.test(stk)) return fail(err, 'Số tài khoản chỉ gồm chữ và số, từ 4 đến 20 ký tự.', f.elements.stk);
+  if (stk && !nh) return fail(err, 'Bạn điền thêm tên ngân hàng của số tài khoản này.', f.elements.nganhang);
+  if (nh && !stk) return fail(err, 'Bạn điền thêm số tài khoản, hoặc để trống cả hai ô ngân hàng.', f.elements.stk);
   if (!team.length) return fail(err, 'Bạn chọn ít nhất một việc bạn thích, hoặc chọn "Chưa rõ, muốn thử trước".');
   if (bot(f)) return fail(err, 'Trình duyệt đã tự điền một ô ẩn. Bạn tải lại trang rồi gửi lại giúp Lab.');
   b.disabled = true; b.textContent = 'Đang gửi';
-  try { await send('dangky', { name: v('name'), phone: v('phone'), email: v('email'), class: v('class'), khoa: v('khoa'), team, why: v('why') }); f.hidden = true; const d = $('#join-done'); d.hidden = false; d.focus(); f.reset(); }
+  try { await send('dangky', { name: v('name'), phone: v('phone'), email: v('email'), class: v('class'), khoa: v('khoa'), cccd, stk, nganhang: nh, team, why: v('why') }); f.hidden = true; const d = $('#join-done'); d.hidden = false; d.focus(); f.reset(); }
   catch { fail(err, 'Chưa gửi được. Bạn kiểm tra mạng rồi bấm gửi lại, hoặc nhắn Zalo ' + cfg('dien_thoai', '094 673 41 11') + '.'); }
   b.disabled = false; b.textContent = 'Gửi đăng ký';
 });
@@ -443,6 +448,6 @@ setTheme(root.dataset.theme);
 Promise.all([(window.duLieu || Promise.reject()).catch(() => json('data/site.json')), json('data/media.json').catch(() => ({})), json('data/nguon.json').catch(() => ({}))]).then(([s, m, n]) => {
   tabs = s.tabs || {}; media = m; src = n; draw(Object.keys(R)); autoMusic();
   if (location.hash.length > 1) { try { $(location.hash)?.scrollIntoView(); } catch {} }
-  (window.requestIdleCallback || (f => setTimeout(f, 600)))(live);
+  (window.requestIdleCallback || (f => setTimeout(f, 600)))(live, { timeout: 3000 });
 }).catch(e => { console.error(e); draw(['CauHinh']); });
 })();
